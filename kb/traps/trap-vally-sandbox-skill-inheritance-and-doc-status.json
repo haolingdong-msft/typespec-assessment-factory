@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "trapId": "trap-vally-sandbox-skill-inheritance-and-doc-status",
+  "title": "Omit environment.skills in Vally cases and expect not-applicable documentQuality when zero new declarations exist",
+  "stage": "vally-execution",
+  "provenance": "Fresh Judge (gemini-4-carbon high) review of s01-pilot L4..L8 (2026-12-16)",
+  "symptom": "Declaring environment.skills: ['../..'] copies the skill to depth-1 <workDir>/azure-typespec-assessment, breaking root pnpm-workspace lookup and ../../../shared/src/unified-diff.ts; asserting documentQuality.status='passed' fails when declarationCount === 0.",
+  "rootCause": "Vally's explicit environment.skills overrides --skill-dir and copies only the skill folder; document-quality-assessment.ts emits 'not-applicable' whenever zero newly added model/interface/operation/enum declarations exist.",
+  "preventionRule": "Omit environment.skills so Vally inherits --skill-dir <repo>/.github/skills; stage workspace manifests via environment.files with a zero-dependency harness; verify oracle documentQuality status against actual deterministic doc-completeness output.",
+  "graduatedToTool": "tools/oracle-grader.ts"
+}

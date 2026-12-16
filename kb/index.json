@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-16T10:22:56.106Z",
+  "baselineSnapshot": "2026-12-11-main-4e4739d0b396",
+  "prs": [
+    46679,
+    44988,
+    44288,
+    43918
+  ],
+  "patterns": [
+    {
+      "patternId": "safe-new-api-version-addition",
+      "dimension": "rest",
+      "sourcePrs": [
+        43918
+      ],
+      "coveredCount": 0
+    },
+    {
+      "patternId": "existing-version-rest-and-sdk-breaking",
+      "dimension": "downstream",
+      "sourcePrs": [
+        44288
+      ],
+      "coveredCount": 0
+    },
+    {
+      "patternId": "multi-dimension-breaking-guidelines-and-docs",
+      "dimension": "documentQuality",
+      "sourcePrs": [
+        44988
+      ],
+      "coveredCount": 0
+    },
+    {
+      "patternId": "version-and-tspconfig-complete-coverage",
+      "dimension": "coverage",
+      "sourcePrs": [
+        46679
+      ],
+      "coveredCount": 0
+    }
+  ],
+  "traps": [
+    {
+      "trapId": "trap-blind-baseline-copy",
+      "stage": "kb-mining",
+      "graduatedToTool": "tools/kb-miner.ts"
+    },
+    {
+      "trapId": "trap-source-association-phase-direction",
+      "stage": "coverage-analysis",
+      "graduatedToTool": null
+    },
+    {
+      "trapId": "trap-pnpm-workspace-bootstrap",
+      "stage": "vally-execution",
+      "graduatedToTool": "tools/sparse-worktree.ts"
+    }
+  ]
+}

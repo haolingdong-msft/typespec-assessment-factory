@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "prNumber": 44288,
+  "url": "https://github.com/Azure/azure-rest-api-specs/pull/44288",
+  "baselineSnapshot": "2026-12-11-main-4e4739d0b396",
+  "runtimeCommit": "4e4739d0b3964b6c0e34f62375fa849f5564944f",
+  "assessmentModel": {
+    "modelId": "gpt-6.1-sol",
+    "reasoningEffort": "medium",
+    "contextTier": "long_context"
+  },
+  "projects": [
+    {
+      "path": "specification/horizondb/resource-manager/Microsoft.HorizonDb/HorizonDb",
+      "comparisonMode": "existing-api-version"
+    }
+  ],
+  "changedFilesCount": 1,
+  "timings": {
+    "deterministicSeconds": 94.655,
+    "dependencySeconds": 41.236,
+    "observedWallSeconds": 430.953
+  },
+  "observedBaseline": {
+    "safetyStatus": "failed",
+    "safetyCoverage": "complete",
+    "findings": {
+      "rest": 4,
+      "sdk": 5,
+      "guidelines": 0,
+      "documentation": 0
+    },
+    "sampleRules": {
+      "rest": [
+        "path-changed",
+        "required-parameter-added"
+      ],
+      "sdk": [
+        "method-lro-changed",
+        "method-response-changed",
+        "method-parameters-changed",
+        "public-surface-changed"
+      ],
+      "guidelines": [],
+      "documentation": []
+    },
+    "inferenceBlockedHunks": []
+  },
+  "confirmedGroundTruth": {
+    "safetyStatus": "failed",
+    "safetyCoverage": "complete",
+    "notes": "Matches verified main baseline snapshot 2026-12-11-main-4e4739d0b396.",
+    "knownSkillGaps": []
+  },
+  "derivedPatternIds": [
+    "existing-version-rest-and-sdk-breaking"
+  ]
+}

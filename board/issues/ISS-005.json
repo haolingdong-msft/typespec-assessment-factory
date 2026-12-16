@@ -1,0 +1,38 @@
+{
+  "title": "[Epic 2] Distill 4-PR canonical baseline (#43918, #44288, #44988, #46679) into atomic Vally benchmark cases",
+  "kind": "epic",
+  "status": "done",
+  "track": "fast-track",
+  "dependsOn": [
+    "ISS-004"
+  ],
+  "sourcePrs": [
+    43918,
+    44288,
+    44988,
+    46679
+  ],
+  "linkedKbIds": [
+    "43918",
+    "44288",
+    "44988",
+    "46679"
+  ],
+  "acceptanceCriteria": [
+    "Add reusable mini-git fixture materializer and oracle grader with negative-variant self-proof under evals/harness/",
+    "Add 1 atomic layer per baseline PR case (#43918, #44288, #44988, #46679) without touching specification/ or production scripts/",
+    "Verify Vally lint, deterministic compilation/candidate equivalence, and negative-variant failure proof across all 4 cases"
+  ],
+  "allowedPaths": [
+    ".github/skills/azure-typespec-assessment/evals/"
+  ],
+  "offLimitsPaths": [
+    "specification/",
+    ".github/skills/azure-typespec-assessment/scripts/"
+  ],
+  "id": "ISS-005",
+  "number": 5,
+  "verdicts": [],
+  "createdAt": "2026-12-16T10:25:03.160Z",
+  "updatedAt": "2026-12-16T13:27:13.375Z"
+}

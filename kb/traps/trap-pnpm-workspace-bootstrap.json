@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "trapId": "trap-pnpm-workspace-bootstrap",
+  "title": "Assessment skill requires root pnpm workspace manifests above SKILL_ROOT",
+  "stage": "vally-execution",
+  "provenance": ".github/skills/azure-typespec-assessment/scripts/skill-dependencies.ts:13-44",
+  "symptom": "Mounting only the skill directory in an isolated temp folder fails with 'Assessment skill pnpm workspace is unavailable above ...'.",
+  "rootCause": "resolveWorkspace walks parent directories for package.json (exact pnpm packageManager), pnpm-workspace.yaml, and pnpm-lock.yaml.",
+  "preventionRule": "Invoke the skill from a sparse worktree of azure-rest-api-specs while passing --repo <temp-fixture-git-repo> for the assessed fixture.",
+  "graduatedToTool": "tools/sparse-worktree.ts"
+}

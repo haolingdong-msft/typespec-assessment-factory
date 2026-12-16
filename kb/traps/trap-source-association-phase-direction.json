@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "trapId": "trap-source-association-phase-direction",
+  "title": "Stage 2b source-association maps confirmed findings to displaySources; it cannot heal Stage 2a inference-blocked hunks",
+  "stage": "coverage-analysis",
+  "provenance": "Commit 8edb16686c5 (#48279) & PR #46679 investigation",
+  "symptom": "Expecting AI source-association to associate unmapped diff hunks and clear partial coverage.",
+  "rootCause": "materialize-assessment-results.ts freezes inference.json at the end of Step 2a before generating source-association-input.json for confirmed findings only.",
+  "preventionRule": "Fix unmapped/supporting hunk coverage in Step 1 deterministicCoverage (run-assessment-analysis.ts), not in Step 2b source-association."
+}

@@ -1,0 +1,41 @@
+{
+  "title": "docs(assessment): document version-decorator and tspconfig hunk coverage boundaries",
+  "kind": "skill-gap",
+  "status": "stack-verified",
+  "track": "fast-track",
+  "parentEpicId": "ISS-001",
+  "dependsOn": [],
+  "sourcePrs": [
+    46679
+  ],
+  "linkedKbIds": [
+    "46679"
+  ],
+  "acceptanceCriteria": [
+    "Update docs/design.md first per Step 3.1 before changing scripts/"
+  ],
+  "allowedPaths": [
+    ".github/skills/azure-typespec-assessment/docs/design.md"
+  ],
+  "offLimitsPaths": [
+    "specification/",
+    ".github/skills/azure-typespec-assessment/evals/"
+  ],
+  "stackId": "s01-pilot",
+  "branchName": "factory/s01/01-design-coverage-policy",
+  "id": "ISS-002",
+  "number": 2,
+  "verdicts": [
+    {
+      "headSha": "77f9c2543a4f2ca121d437f73747d2f61e146163",
+      "judgeModel": "gemini-4-carbon",
+      "reasoningEffort": "high",
+      "approved": true,
+      "summary": "docs/design.md only; coverage rules documented cleanly.",
+      "findings": [],
+      "recordedAt": "2026-12-16T11:00:48.550Z"
+    }
+  ],
+  "createdAt": "2026-12-16T10:25:03.114Z",
+  "updatedAt": "2026-12-16T13:27:13.358Z"
+}

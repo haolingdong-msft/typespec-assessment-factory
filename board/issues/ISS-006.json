@@ -1,0 +1,41 @@
+{
+  "title": "test(assessment-evals): add mini-git fixture materializer and oracle grader harness",
+  "kind": "eval-harness",
+  "status": "stack-verified",
+  "track": "fast-track",
+  "parentEpicId": "ISS-005",
+  "dependsOn": [
+    "ISS-004"
+  ],
+  "sourcePrs": [],
+  "linkedKbIds": [
+    "trap-pnpm-workspace-bootstrap"
+  ],
+  "acceptanceCriteria": [
+    "Add evals/harness/materialize-fixture-repo.ts and evals/harness/grade-assessment-oracle.ts with negative-variant proof"
+  ],
+  "allowedPaths": [
+    ".github/skills/azure-typespec-assessment/evals/harness/"
+  ],
+  "offLimitsPaths": [
+    "specification/",
+    ".github/skills/azure-typespec-assessment/scripts/"
+  ],
+  "stackId": "s01-pilot",
+  "branchName": "factory/s01/04-eval-oracle-harness",
+  "id": "ISS-006",
+  "number": 6,
+  "verdicts": [
+    {
+      "headSha": "ec6616484dba860f3ea41475e13a298d5e2db03a",
+      "judgeModel": "gemini-4-carbon",
+      "reasoningEffort": "high",
+      "approved": true,
+      "summary": "Zero-dep mini-git fixture materializer & oracle grader; passes tsc, oxlint, oxfmt.",
+      "findings": [],
+      "recordedAt": "2026-12-16T13:27:13.328Z"
+    }
+  ],
+  "createdAt": "2026-12-16T10:25:03.175Z",
+  "updatedAt": "2026-12-16T13:27:13.330Z"
+}

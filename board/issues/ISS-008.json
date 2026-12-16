@@ -1,0 +1,45 @@
+{
+  "title": "test(assessment-evals): add Vally case 002 from PR #44288 (existing-version REST & SDK breaking)",
+  "kind": "eval-case",
+  "status": "stack-verified",
+  "track": "fast-track",
+  "parentEpicId": "ISS-005",
+  "dependsOn": [
+    "ISS-007"
+  ],
+  "sourcePrs": [
+    44288
+  ],
+  "linkedKbIds": [
+    "44288",
+    "existing-version-rest-and-sdk-breaking"
+  ],
+  "acceptanceCriteria": [
+    "Add evals/fixtures/002-existing-version-breaking/{base,head,oracle.json} and evals/cases/002-existing-version-breaking.eval.yaml"
+  ],
+  "allowedPaths": [
+    ".github/skills/azure-typespec-assessment/evals/fixtures/002-existing-version-breaking/",
+    ".github/skills/azure-typespec-assessment/evals/cases/002-existing-version-breaking.eval.yaml"
+  ],
+  "offLimitsPaths": [
+    "specification/",
+    ".github/skills/azure-typespec-assessment/scripts/"
+  ],
+  "stackId": "s01-pilot",
+  "branchName": "factory/s01/06-case-44288-existing-breaking",
+  "id": "ISS-008",
+  "number": 8,
+  "verdicts": [
+    {
+      "headSha": "ed4b09b0014552c286ba79c51e1345e1cb763614",
+      "judgeModel": "gemini-4-carbon",
+      "reasoningEffort": "high",
+      "approved": true,
+      "summary": "Case 002 (#44288 existing-version REST/SDK break): Vally sandbox + vally lint --strict + 6 negative variants passed.",
+      "findings": [],
+      "recordedAt": "2026-12-16T13:27:13.340Z"
+    }
+  ],
+  "createdAt": "2026-12-16T10:25:03.204Z",
+  "updatedAt": "2026-12-16T13:27:13.342Z"
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "patternId": "existing-version-rest-and-sdk-breaking",
+  "title": "Route/contract breaking change within an existing API version",
+  "dimension": "downstream",
+  "sourcePrs": [
+    44288
+  ],
+  "summary": "Changing an operation route or removing/narrowing an existing model property in the same API version triggers both REST and downstream SDK breaking findings.",
+  "distillationGuidance": "Keep Versions enum unchanged ('existing-api-version' mode) and modify a resource route or remove/type-change an existing property.",
+  "coveredByVallyCases": [
+    "002-existing-version-breaking"
+  ]
+}

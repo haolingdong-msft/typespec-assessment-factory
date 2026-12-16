@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "patternId": "safe-new-api-version-addition",
+  "title": "Additive new preview/stable API version with zero breaking impact",
+  "dimension": "rest",
+  "sourcePrs": [
+    43918
+  ],
+  "summary": "Adding a new API version with additive optional properties/operations passes REST, SDK, Guidelines, and Documentation checks with complete coverage.",
+  "distillationGuidance": "Include two API versions in Versions enum and add an optional documented property gated with @added(Versions.vNew) so comparison mode is 'new-api-version'.",
+  "coveredByVallyCases": [
+    "001-safe-new-version"
+  ]
+}

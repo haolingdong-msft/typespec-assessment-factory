@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "factoryName": "typespec-assessment-factory",
+  "factoryRepository": null,
+  "targetRepository": {
+    "owner": "Azure",
+    "repo": "azure-rest-api-specs",
+    "localPath": "C:\\workspace\\azure-rest-api-specs",
+    "baseBranch": "origin/main",
+    "skillSubpath": ".github/skills/azure-typespec-assessment"
+  },
+  "baselineArchive": {
+    "indexPath": "C:\\workspace\\azure-rest-api-specs\\.git\\assessment-baselines\\latest.json",
+    "canonicalPrs": [46679, 44988, 44288, 43918]
+  },
+  "models": {
+    "design": {
+      "model": "gemini-4-carbon",
+      "reasoningEffort": "high",
+      "roles": ["wish-clarifier", "pr-case-miner", "fresh-judge", "factory-evolver"]
+    },
+    "implementation": {
+      "model": "gpt-5.6-sol-fast",
+      "roles": ["scoped-builder", "parallel-experimenter"]
+    }
+  },
+  "guardrails": {
+    "requireSparseWorktrees": true,
+    "excludeRootSpecificationByDefault": true,
+    "forbidMutatingUserInPlaceCheckout": true,
+    "keepPullRequestsDraft": true,
+    "omitPrAssessmentBlock": true,
+    "maxChangedFilesPerCaseLayer": 12,
+    "maxDiffLinesPerAtomicLayer": 500,
+    "minNegativeVariantsPerOracle": 3,
+    "maxBuilderRetries": 3
+  }
+}

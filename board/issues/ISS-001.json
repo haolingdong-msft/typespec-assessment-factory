@@ -1,0 +1,35 @@
+{
+  "title": "[Epic 1] Resolve PR #46679 spurious partial coverage (@previewVersion & tspconfig emitter flags)",
+  "kind": "epic",
+  "status": "done",
+  "track": "fast-track",
+  "dependsOn": [],
+  "sourcePrs": [
+    46679
+  ],
+  "linkedKbIds": [
+    "46679",
+    "version-and-tspconfig-complete-coverage",
+    "trap-source-association-phase-direction"
+  ],
+  "acceptanceCriteria": [
+    "Document deterministic hunk coverage rules for version-lifecycle decorators and tspconfig language-specific emitter options in docs/design.md",
+    "Classify @previewVersion / @Azure.Core.previewVersion / @versioned deterministically in representedDecorators",
+    "Classify tspconfig.yaml configuration hunks deterministically so language-specific emitter options do not trigger unknown inference-blocked partial coverage",
+    "Verify PR #46679 deterministic analysis eliminates both bogus inference requests with no performance regression"
+  ],
+  "allowedPaths": [
+    ".github/skills/azure-typespec-assessment/docs/",
+    ".github/skills/azure-typespec-assessment/scripts/",
+    ".github/skills/azure-typespec-assessment/tests/"
+  ],
+  "offLimitsPaths": [
+    "specification/",
+    ".github/skills/azure-typespec-assessment/evals/"
+  ],
+  "id": "ISS-001",
+  "number": 1,
+  "verdicts": [],
+  "createdAt": "2026-12-16T10:25:03.095Z",
+  "updatedAt": "2026-12-16T11:00:48.568Z"
+}

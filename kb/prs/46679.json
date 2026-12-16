@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "prNumber": 46679,
+  "url": "https://github.com/Azure/azure-rest-api-specs/pull/46679",
+  "baselineSnapshot": "2026-12-11-main-4e4739d0b396",
+  "runtimeCommit": "4e4739d0b3964b6c0e34f62375fa849f5564944f",
+  "assessmentModel": {
+    "modelId": "gpt-6.1-sol",
+    "reasoningEffort": "medium",
+    "contextTier": "long_context"
+  },
+  "projects": [
+    {
+      "path": "specification/liftrcommvault/Commvault.ContentStore.Management",
+      "comparisonMode": "new-api-version"
+    }
+  ],
+  "changedFilesCount": 2,
+  "timings": {
+    "deterministicSeconds": 214.176,
+    "dependencySeconds": 149.9,
+    "observedWallSeconds": 521.761
+  },
+  "observedBaseline": {
+    "safetyStatus": "failed",
+    "safetyCoverage": "partial",
+    "findings": {
+      "rest": 7,
+      "sdk": 12,
+      "guidelines": 1,
+      "documentation": 0
+    },
+    "sampleRules": {
+      "rest": [
+        "wire-schema-changed",
+        "property-required",
+        "serialized-property-removed",
+        "required-property-added"
+      ],
+      "sdk": [
+        "model-property-changed",
+        "model-property-removed",
+        "model-property-added-required",
+        "method-parameters-changed",
+        "public-surface-changed"
+      ],
+      "guidelines": [
+        "CloudAccounts PATCH switches to a non-recommended resource patch template"
+      ],
+      "documentation": []
+    },
+    "inferenceBlockedHunks": [
+      {
+        "hunkId": "hunk-8a26b1b3e012346e",
+        "reason": "unsupported-customization-not-represented",
+        "message": "The new preview and LiftrBase v1_preview to v3_preview dependency selection are visible, but this hunk supplies no operation mapping or normalized before/after dependency contract from which additional compatibility consequences can be established."
+      },
+      {
+        "hunkId": "hunk-88d5de61f4224e19",
+        "reason": "source-change-not-mapped-to-deterministic-contract-evidence",
+        "message": "experimental-split-models-by-visibility is enabled for the JavaScript emitter. The supplied language-neutral SDK facts and hunk do not provide language-specific generated before/after public model identities or signatures, so its independent SDK impact cannot be established."
+      }
+    ]
+  },
+  "confirmedGroundTruth": {
+    "safetyStatus": "failed",
+    "safetyCoverage": "complete",
+    "notes": "Human-verified override (DEC-005): observed baseline reported partial coverage due to @Azure.Core.previewVersion missing from representedDecorators and tspconfig.yaml JS emitter option falling into unknown inference. Expected coverage after gap fix is 'complete'.",
+    "knownSkillGaps": [
+      "GAP-46679-PREVIEW-DECORATOR",
+      "GAP-46679-TSPCONFIG-EMITTER-OPTION"
+    ]
+  },
+  "derivedPatternIds": [
+    "new-preview-version-breaking-and-patch-guideline",
+    "version-and-tspconfig-complete-coverage"
+  ]
+}

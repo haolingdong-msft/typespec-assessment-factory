@@ -1,0 +1,46 @@
+{
+  "title": "fix(assessment): include @previewVersion and @versioned in representedDecorators",
+  "kind": "skill-gap",
+  "status": "stack-verified",
+  "track": "fast-track",
+  "parentEpicId": "ISS-001",
+  "dependsOn": [
+    "ISS-002"
+  ],
+  "sourcePrs": [
+    46679
+  ],
+  "linkedKbIds": [
+    "46679",
+    "trap-blind-baseline-copy"
+  ],
+  "acceptanceCriteria": [
+    "Add @previewVersion, @Azure.Core.previewVersion, and @versioned to representedDecorators in scripts/run-assessment-analysis.ts",
+    "Add unit test in tests/run-assessment-analysis.test.ts covering new preview version enum member with @Azure.Core.previewVersion + @useDependency"
+  ],
+  "allowedPaths": [
+    ".github/skills/azure-typespec-assessment/scripts/run-assessment-analysis.ts",
+    ".github/skills/azure-typespec-assessment/tests/run-assessment-analysis.test.ts"
+  ],
+  "offLimitsPaths": [
+    "specification/",
+    ".github/skills/azure-typespec-assessment/evals/"
+  ],
+  "stackId": "s01-pilot",
+  "branchName": "factory/s01/02-fix-preview-version-decorator",
+  "id": "ISS-003",
+  "number": 3,
+  "verdicts": [
+    {
+      "headSha": "e784e8688386c43227303b530937bcb5783c6a0c",
+      "judgeModel": "gemini-4-carbon",
+      "reasoningEffort": "high",
+      "approved": true,
+      "summary": "@previewVersion/@versioned added to representedDecorators + unit test.",
+      "findings": [],
+      "recordedAt": "2026-12-16T11:00:48.555Z"
+    }
+  ],
+  "createdAt": "2026-12-16T10:25:03.130Z",
+  "updatedAt": "2026-12-16T13:27:13.364Z"
+}

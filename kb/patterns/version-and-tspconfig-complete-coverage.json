@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "patternId": "version-and-tspconfig-complete-coverage",
+  "title": "New preview version with @Azure.Core.previewVersion/@useDependency and tspconfig language emitter flags",
+  "dimension": "coverage",
+  "sourcePrs": [
+    46679
+  ],
+  "summary": "Adding a preview version decorated with @Azure.Core.previewVersion + @useDependency and toggling a language-specific emitter flag in tspconfig.yaml alongside PATCH/property breaking changes must achieve complete coverage without spurious inference-blocked blockers.",
+  "distillationGuidance": "Combine @Azure.Core.previewVersion on a new Versions member, a tspconfig.yaml emitter option edit, and a resource PATCH/property compatibility break.",
+  "coveredByVallyCases": [
+    "004-preview-tspconfig-complete"
+  ]
+}

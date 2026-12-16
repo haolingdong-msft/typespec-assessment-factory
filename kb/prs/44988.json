@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "prNumber": 44988,
+  "url": "https://github.com/Azure/azure-rest-api-specs/pull/44988",
+  "baselineSnapshot": "2026-12-11-main-4e4739d0b396",
+  "runtimeCommit": "4e4739d0b3964b6c0e34f62375fa849f5564944f",
+  "assessmentModel": {
+    "modelId": "gpt-6.1-sol",
+    "reasoningEffort": "medium",
+    "contextTier": "long_context"
+  },
+  "projects": [
+    {
+      "path": "specification/network/resource-manager/Microsoft.Network/Network/Network",
+      "comparisonMode": "new-api-version"
+    },
+    {
+      "path": "specification/network/resource-manager/Microsoft.Network/Network/Vmss",
+      "comparisonMode": "existing-api-version"
+    }
+  ],
+  "changedFilesCount": 16,
+  "timings": {
+    "deterministicSeconds": 634.43,
+    "dependencySeconds": 56.315,
+    "observedWallSeconds": 965.124
+  },
+  "observedBaseline": {
+    "safetyStatus": "failed",
+    "safetyCoverage": "complete",
+    "findings": {
+      "rest": 6,
+      "sdk": 3,
+      "guidelines": 1,
+      "documentation": 4
+    },
+    "sampleRules": {
+      "rest": [
+        "response-status-removed",
+        "lro-behavior-changed"
+      ],
+      "sdk": [
+        "method-parameters-changed",
+        "method-removed"
+      ],
+      "guidelines": [
+        "Add a justification to the new feature-member suppression"
+      ],
+      "documentation": [
+        "Missing documentation for FirstPartyServiceTags",
+        "Missing documentation for AddressPrefixSets",
+        "Missing documentation for ExpressRouteLags",
+        "Missing documentation for FirewallPolicyKubeSelectorGroups"
+      ]
+    },
+    "inferenceBlockedHunks": []
+  },
+  "confirmedGroundTruth": {
+    "safetyStatus": "failed",
+    "safetyCoverage": "complete",
+    "notes": "Matches verified main baseline snapshot 2026-12-11-main-4e4739d0b396.",
+    "knownSkillGaps": []
+  },
+  "derivedPatternIds": [
+    "multi-dimension-breaking-guidelines-and-docs"
+  ]
+}

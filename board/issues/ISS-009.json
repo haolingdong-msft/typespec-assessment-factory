@@ -1,0 +1,45 @@
+{
+  "title": "test(assessment-evals): add Vally case 003 from PR #44988 (multi-dimension breaking & missing docs)",
+  "kind": "eval-case",
+  "status": "stack-verified",
+  "track": "fast-track",
+  "parentEpicId": "ISS-005",
+  "dependsOn": [
+    "ISS-008"
+  ],
+  "sourcePrs": [
+    44988
+  ],
+  "linkedKbIds": [
+    "44988",
+    "multi-dimension-breaking-guidelines-and-docs"
+  ],
+  "acceptanceCriteria": [
+    "Add evals/fixtures/003-multidim-breaking-docs/{base,head,oracle.json} and evals/cases/003-multidim-breaking-docs.eval.yaml"
+  ],
+  "allowedPaths": [
+    ".github/skills/azure-typespec-assessment/evals/fixtures/003-multidim-breaking-docs/",
+    ".github/skills/azure-typespec-assessment/evals/cases/003-multidim-breaking-docs.eval.yaml"
+  ],
+  "offLimitsPaths": [
+    "specification/",
+    ".github/skills/azure-typespec-assessment/scripts/"
+  ],
+  "stackId": "s01-pilot",
+  "branchName": "factory/s01/07-case-44988-multidim-docs",
+  "id": "ISS-009",
+  "number": 9,
+  "verdicts": [
+    {
+      "headSha": "6f529d3b874494d17fb877d1abdde72975b9decc",
+      "judgeModel": "gemini-4-carbon",
+      "reasoningEffort": "high",
+      "approved": true,
+      "summary": "Case 003 (#44988 breaking + missing doc + unjustified suppress): Vally sandbox + vally lint --strict + 6 negative variants passed.",
+      "findings": [],
+      "recordedAt": "2026-12-16T13:27:13.345Z"
+    }
+  ],
+  "createdAt": "2026-12-16T10:25:03.218Z",
+  "updatedAt": "2026-12-16T13:27:13.347Z"
+}

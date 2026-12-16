@@ -1,0 +1,45 @@
+{
+  "title": "test(assessment-evals): add Vally case 004 from PR #46679 (preview version + tspconfig complete coverage)",
+  "kind": "eval-case",
+  "status": "stack-verified",
+  "track": "fast-track",
+  "parentEpicId": "ISS-005",
+  "dependsOn": [
+    "ISS-009"
+  ],
+  "sourcePrs": [
+    46679
+  ],
+  "linkedKbIds": [
+    "46679",
+    "version-and-tspconfig-complete-coverage"
+  ],
+  "acceptanceCriteria": [
+    "Add evals/fixtures/004-preview-tspconfig-complete/{base,head,oracle.json} and evals/cases/004-preview-tspconfig-complete.eval.yaml asserting safety.coverage='complete'"
+  ],
+  "allowedPaths": [
+    ".github/skills/azure-typespec-assessment/evals/fixtures/004-preview-tspconfig-complete/",
+    ".github/skills/azure-typespec-assessment/evals/cases/004-preview-tspconfig-complete.eval.yaml"
+  ],
+  "offLimitsPaths": [
+    "specification/",
+    ".github/skills/azure-typespec-assessment/scripts/"
+  ],
+  "stackId": "s01-pilot",
+  "branchName": "factory/s01/08-case-46679-complete-coverage",
+  "id": "ISS-010",
+  "number": 10,
+  "verdicts": [
+    {
+      "headSha": "eff21dc33771b3be1e7ee4caa9fe62d1ffa1285e",
+      "judgeModel": "gemini-4-carbon",
+      "reasoningEffort": "high",
+      "approved": true,
+      "summary": "Case 004 (#46679 @Azure.Core.previewVersion + @useDependency + tspconfig complete coverage): Vally sandbox + vally lint --strict + 6 negative variants passed.",
+      "findings": [],
+      "recordedAt": "2026-12-16T13:27:13.350Z"
+    }
+  ],
+  "createdAt": "2026-12-16T10:25:03.233Z",
+  "updatedAt": "2026-12-16T13:27:13.352Z"
+}

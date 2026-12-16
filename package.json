@@ -1,0 +1,14 @@
+{
+  "name": "typespec-assessment-factory",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.14.1"
+  },
+  "scripts": {
+    "factory": "node tools/cli.ts",
+    "test": "node --test tests/*.test.ts",
+    "board": "node tools/cli.ts serve-board"
+  }
+}

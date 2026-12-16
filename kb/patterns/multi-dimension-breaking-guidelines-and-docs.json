@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "patternId": "multi-dimension-breaking-guidelines-and-docs",
+  "title": "Combined compatibility breakings, missing suppression justification, and undocumented new declarations",
+  "dimension": "documentQuality",
+  "sourcePrs": [
+    44988
+  ],
+  "summary": "Exercises all active dimensions simultaneously: REST/SDK breaking change, undocumented newly added interface/model (deterministic compiler doc check), and suppression/guideline compliance.",
+  "distillationGuidance": "Add an undocumented new model/interface alongside a breaking property/operation edit and a suppression lacking proper justification.",
+  "coveredByVallyCases": [
+    "003-multidim-breaking-docs"
+  ]
+}

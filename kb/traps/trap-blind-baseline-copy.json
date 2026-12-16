@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "trapId": "trap-blind-baseline-copy",
+  "title": "Never copy historical assessment.json output blindly into oracle.json",
+  "stage": "kb-mining",
+  "provenance": "PR #46679 review (2026-12-16)",
+  "symptom": "PR #46679 baseline had safety.coverage='partial', which was actually caused by two deterministic hunk-classification gaps rather than intended partial coverage.",
+  "rootCause": "@Azure.Core.previewVersion was missing from representedDecorators in run-assessment-analysis.ts:836-921, and tspconfig.yaml emitter options fell through to unknown inference.",
+  "preventionRule": "Always compare observed baseline coverage/findings against human product intent; when historical output reflects a skill bug, set oracle.json to the intended truth and file a standalone kind:skill-gap issue.",
+  "graduatedToTool": "tools/kb-miner.ts"
+}

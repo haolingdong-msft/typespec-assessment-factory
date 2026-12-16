@@ -1,0 +1,30 @@
+{
+  "title": "[evolve-tool] trap-source-association-phase-direction: Graduate 'Stage 2b source-association maps confirmed findings to displaySources; it cannot heal Stage 2a inference-blocked hunks' check into deterministic preflight",
+  "kind": "evolve-tool",
+  "status": "filed",
+  "track": "fast-track",
+  "dependsOn": [],
+  "sourcePrs": [],
+  "linkedKbIds": [
+    "trap-source-association-phase-direction"
+  ],
+  "acceptanceCriteria": [
+    "Add deterministic guard for trap-source-association-phase-direction under tools/",
+    "Add unit test proving the guard fails on negative input",
+    "Set graduatedToTool on kb/traps/trap-source-association-phase-direction.json and prune verbose prose from worker skill"
+  ],
+  "allowedPaths": [
+    "tools/",
+    "tests/",
+    "kb/traps/",
+    ".github/skills/"
+  ],
+  "offLimitsPaths": [
+    "C:\\workspace\\azure-rest-api-specs\\specification\\"
+  ],
+  "id": "ISS-011",
+  "number": 11,
+  "verdicts": [],
+  "createdAt": "2026-12-16T13:27:13.424Z",
+  "updatedAt": "2026-12-16T13:27:13.424Z"
+}

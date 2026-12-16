@@ -1,0 +1,46 @@
+{
+  "title": "fix(assessment): classify tspconfig.yaml emitter option hunks as supporting configuration",
+  "kind": "skill-gap",
+  "status": "stack-verified",
+  "track": "fast-track",
+  "parentEpicId": "ISS-001",
+  "dependsOn": [
+    "ISS-003"
+  ],
+  "sourcePrs": [
+    46679
+  ],
+  "linkedKbIds": [
+    "46679",
+    "version-and-tspconfig-complete-coverage"
+  ],
+  "acceptanceCriteria": [
+    "Classify tspconfig.yaml source hunks deterministically in run-assessment-analysis.ts so language-specific emitter options do not fall into unknown inferenceRequests",
+    "Add unit test in tests/run-assessment-analysis.test.ts covering tspconfig.yaml experimental-split-models-by-visibility hunk"
+  ],
+  "allowedPaths": [
+    ".github/skills/azure-typespec-assessment/scripts/run-assessment-analysis.ts",
+    ".github/skills/azure-typespec-assessment/tests/run-assessment-analysis.test.ts"
+  ],
+  "offLimitsPaths": [
+    "specification/",
+    ".github/skills/azure-typespec-assessment/evals/"
+  ],
+  "stackId": "s01-pilot",
+  "branchName": "factory/s01/03-fix-tspconfig-coverage",
+  "id": "ISS-004",
+  "number": 4,
+  "verdicts": [
+    {
+      "headSha": "38aea73e4c4a2a157b64381c79743d643e6df713",
+      "judgeModel": "gemini-4-carbon",
+      "reasoningEffort": "high",
+      "approved": true,
+      "summary": "tspconfig.yaml supporting hunks classified deterministically; 624/624 tests pass; real PR #46679 verified in 79.4s.",
+      "findings": [],
+      "recordedAt": "2026-12-16T11:00:48.561Z"
+    }
+  ],
+  "createdAt": "2026-12-16T10:25:03.145Z",
+  "updatedAt": "2026-12-16T13:27:13.370Z"
+}

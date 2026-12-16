@@ -1,0 +1,117 @@
+{
+  "stackId": "s01-pilot",
+  "epicId": "ISS-001+ISS-005",
+  "title": "Fix PR #46679 coverage gap & distill 4-PR baseline into atomic Vally cases",
+  "baseRef": "origin/main",
+  "baseCommit": "99c9cd5415d3e1e6b933adecf7cb2e188b250fec",
+  "createdAt": "2026-12-16T10:25:54.366Z",
+  "updatedAt": "2026-12-16T13:27:13.378Z",
+  "layers": [
+    {
+      "layerIndex": 1,
+      "issueId": "ISS-002",
+      "title": "docs(assessment): document version-decorator and tspconfig hunk coverage boundaries",
+      "branchName": "factory/s01/01-design-coverage-policy",
+      "baseBranch": "main",
+      "localCheckPassed": true,
+      "negativeVariantCheckPassed": true,
+      "freshJudgeApproved": true,
+      "status": "in-stack",
+      "headSha": "77f9c2543a4f2ca121d437f73747d2f61e146163"
+    },
+    {
+      "layerIndex": 2,
+      "issueId": "ISS-003",
+      "title": "fix(assessment): include @previewVersion and @versioned in representedDecorators",
+      "branchName": "factory/s01/02-fix-preview-version-decorator",
+      "baseBranch": "factory/s01/01-design-coverage-policy",
+      "localCheckPassed": true,
+      "negativeVariantCheckPassed": true,
+      "freshJudgeApproved": true,
+      "status": "in-stack",
+      "headSha": "e784e8688386c43227303b530937bcb5783c6a0c"
+    },
+    {
+      "layerIndex": 3,
+      "issueId": "ISS-004",
+      "title": "fix(assessment): classify tspconfig.yaml emitter option hunks as supporting configuration",
+      "branchName": "factory/s01/03-fix-tspconfig-coverage",
+      "baseBranch": "factory/s01/02-fix-preview-version-decorator",
+      "localCheckPassed": true,
+      "negativeVariantCheckPassed": true,
+      "freshJudgeApproved": true,
+      "status": "in-stack",
+      "headSha": "38aea73e4c4a2a157b64381c79743d643e6df713"
+    },
+    {
+      "layerIndex": 4,
+      "issueId": "ISS-006",
+      "title": "test(assessment-evals): add mini-git fixture materializer and oracle grader harness",
+      "branchName": "factory/s01/04-eval-oracle-harness",
+      "baseBranch": "factory/s01/03-fix-tspconfig-coverage",
+      "localCheckPassed": true,
+      "negativeVariantCheckPassed": true,
+      "freshJudgeApproved": true,
+      "status": "in-stack",
+      "headSha": "ec6616484dba860f3ea41475e13a298d5e2db03a"
+    },
+    {
+      "layerIndex": 5,
+      "issueId": "ISS-007",
+      "title": "test(assessment-evals): add Vally case 001 from PR #43918 (safe new preview API version)",
+      "branchName": "factory/s01/05-case-43918-safe-version",
+      "baseBranch": "factory/s01/04-eval-oracle-harness",
+      "localCheckPassed": true,
+      "negativeVariantCheckPassed": true,
+      "freshJudgeApproved": true,
+      "status": "in-stack",
+      "headSha": "ddf99a0a65f3c3fd62e6193533222f70903781c3"
+    },
+    {
+      "layerIndex": 6,
+      "issueId": "ISS-008",
+      "title": "test(assessment-evals): add Vally case 002 from PR #44288 (existing-version REST & SDK breaking)",
+      "branchName": "factory/s01/06-case-44288-existing-breaking",
+      "baseBranch": "factory/s01/05-case-43918-safe-version",
+      "localCheckPassed": true,
+      "negativeVariantCheckPassed": true,
+      "freshJudgeApproved": true,
+      "status": "in-stack",
+      "headSha": "ed4b09b0014552c286ba79c51e1345e1cb763614"
+    },
+    {
+      "layerIndex": 7,
+      "issueId": "ISS-009",
+      "title": "test(assessment-evals): add Vally case 003 from PR #44988 (multi-dimension breaking & missing docs)",
+      "branchName": "factory/s01/07-case-44988-multidim-docs",
+      "baseBranch": "factory/s01/06-case-44288-existing-breaking",
+      "localCheckPassed": true,
+      "negativeVariantCheckPassed": true,
+      "freshJudgeApproved": true,
+      "status": "in-stack",
+      "headSha": "6f529d3b874494d17fb877d1abdde72975b9decc"
+    },
+    {
+      "layerIndex": 8,
+      "issueId": "ISS-010",
+      "title": "test(assessment-evals): add Vally case 004 from PR #46679 (preview version + tspconfig complete coverage)",
+      "branchName": "factory/s01/08-case-46679-complete-coverage",
+      "baseBranch": "factory/s01/07-case-44988-multidim-docs",
+      "localCheckPassed": true,
+      "negativeVariantCheckPassed": true,
+      "freshJudgeApproved": true,
+      "status": "in-stack",
+      "headSha": "eff21dc33771b3be1e7ee4caa9fe62d1ffa1285e"
+    }
+  ],
+  "stackTipGate": {
+    "evaluatedHeadSha": "eff21dc33771b3be1e7ee4caa9fe62d1ffa1285e",
+    "vallyPassed": true,
+    "vallySummary": "vally lint --strict passed (skill + 4 cases); 4/4 real Vally temp sandboxes & 6-variant negative oracle proofs passed; 624/624 unit tests passed",
+    "baselineRunRequired": true,
+    "baselinePassed": true,
+    "baselineSummary": "PR #46679 live deterministic verification: 79.4s (warm cache 6.1s, no perf regression vs 214.2s cold baseline), inferenceRequests 6 -> 4 (both @Azure.Core.previewVersion and tspconfig.yaml hunks resolved deterministically -> complete coverage)",
+    "spawnedIssueIds": [],
+    "evaluatedAt": "2026-12-16T13:27:13.377Z"
+  }
+}

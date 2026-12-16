@@ -1,0 +1,45 @@
+{
+  "title": "test(assessment-evals): add Vally case 001 from PR #43918 (safe new preview API version)",
+  "kind": "eval-case",
+  "status": "stack-verified",
+  "track": "fast-track",
+  "parentEpicId": "ISS-005",
+  "dependsOn": [
+    "ISS-006"
+  ],
+  "sourcePrs": [
+    43918
+  ],
+  "linkedKbIds": [
+    "43918",
+    "safe-new-api-version-addition"
+  ],
+  "acceptanceCriteria": [
+    "Add evals/fixtures/001-safe-new-version/{base,head,oracle.json} and evals/cases/001-safe-new-version.eval.yaml"
+  ],
+  "allowedPaths": [
+    ".github/skills/azure-typespec-assessment/evals/fixtures/001-safe-new-version/",
+    ".github/skills/azure-typespec-assessment/evals/cases/001-safe-new-version.eval.yaml"
+  ],
+  "offLimitsPaths": [
+    "specification/",
+    ".github/skills/azure-typespec-assessment/scripts/"
+  ],
+  "stackId": "s01-pilot",
+  "branchName": "factory/s01/05-case-43918-safe-version",
+  "id": "ISS-007",
+  "number": 7,
+  "verdicts": [
+    {
+      "headSha": "ddf99a0a65f3c3fd62e6193533222f70903781c3",
+      "judgeModel": "gemini-4-carbon",
+      "reasoningEffort": "high",
+      "approved": true,
+      "summary": "Case 001 (#43918 safe new version): Vally sandbox + vally lint --strict + 6 negative variants passed.",
+      "findings": [],
+      "recordedAt": "2026-12-16T13:27:13.333Z"
+    }
+  ],
+  "createdAt": "2026-12-16T10:25:03.190Z",
+  "updatedAt": "2026-12-16T13:27:13.335Z"
+}

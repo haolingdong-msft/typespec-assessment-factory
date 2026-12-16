@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "prNumber": 43918,
+  "url": "https://github.com/Azure/azure-rest-api-specs/pull/43918",
+  "baselineSnapshot": "2026-12-11-main-4e4739d0b396",
+  "runtimeCommit": "4e4739d0b3964b6c0e34f62375fa849f5564944f",
+  "assessmentModel": {
+    "modelId": "gpt-6.1-sol",
+    "reasoningEffort": "medium",
+    "contextTier": "long_context"
+  },
+  "projects": [
+    {
+      "path": "specification/containerservice/resource-manager/Microsoft.ContainerService/fleet",
+      "comparisonMode": "new-api-version"
+    }
+  ],
+  "changedFilesCount": 5,
+  "timings": {
+    "deterministicSeconds": 104.742,
+    "dependencySeconds": 34.344,
+    "observedWallSeconds": 348.546
+  },
+  "observedBaseline": {
+    "safetyStatus": "passed",
+    "safetyCoverage": "complete",
+    "findings": {
+      "rest": 0,
+      "sdk": 0,
+      "guidelines": 0,
+      "documentation": 0
+    },
+    "sampleRules": {
+      "rest": [],
+      "sdk": [],
+      "guidelines": [],
+      "documentation": []
+    },
+    "inferenceBlockedHunks": []
+  },
+  "confirmedGroundTruth": {
+    "safetyStatus": "passed",
+    "safetyCoverage": "complete",
+    "notes": "Matches verified main baseline snapshot 2026-12-11-main-4e4739d0b396.",
+    "knownSkillGaps": []
+  },
+  "derivedPatternIds": [
+    "safe-new-api-version-addition"
+  ]
+}

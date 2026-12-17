@@ -27,15 +27,30 @@ const RETIRED_VALLY_MODELS = new Set(["gpt-5.4", "gpt-4o", "gpt-4o-mini"]);
 export function validateEvalYamlRuntimeReadiness(
   evalYamlText: string,
   fileName: string = "case.eval.yaml",
+  options: { target?: TargetProductId } = {},
 ): { valid: boolean; errors: string[] } {
   const errors: string[] = [];
   for (const field of ["model", "judge_model"]) {
     const match = evalYamlText.match(new RegExp(`^\\s*${field}:\\s*"?([^"\\s#]+)"?`, "m"));
     if (match && RETIRED_VALLY_MODELS.has(match[1])) {
       errors.push(
-        `${fileName}: '${field}: ${match[1]}' is retired/unavailable in copilot-sdk; use 'gpt-5.6-sol' (or another active model).`,
+        `${fileName}: '${field}: ${match[1]}' is retired/unavailable in copilot-sdk; use 'gpt-6.1-terra' or 'gpt-5.6-sol'.`,
       );
     }
+  }
+  const isAssessment =
+    options.target === "assessment" ||
+    fileName.includes("assessment") ||
+    /azure-typespec-assessment/.test(evalYamlText);
+  if (isAssessment && /^\s*skills:\s*$/m.test(evalYamlText)) {
+    errors.push(
+      `${fileName}: omit 'environment.skills' in azure-typespec-assessment evals so Vally inherits '--skill-dir' with the repository pnpm workspace intact.`,
+    );
+  }
+  if (/\bnpx(?:\s+--yes)?\s+tsx\b/.test(evalYamlText)) {
+    errors.push(
+      `${fileName}: never invoke 'npx tsx' in eval commands/prompts; run TypeScript scripts directly via Node >=24 ('node ...').`,
+    );
   }
   return { valid: errors.length === 0, errors };
 }

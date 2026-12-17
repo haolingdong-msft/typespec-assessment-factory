@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "trapId": "trap-ado-1es-redirect-strips-root-variables",
+  "title": "ADO 1es-redirect.yml strips root-level pipeline variables such as SkillBranch",
+  "stage": "ado-pipeline-verification",
+  "provenance": "ADO Pipeline 8404 Build 7195978 (2026-12-17)",
+  "symptom": "Passing --parameters SkillBranch=factory/s01/03-fix-tspconfig-coverage to Pipeline 8404 resulted in 'SkillBranch not set — running against current checkout' inside typespec-assessment-preeval.yml.",
+  "rootCause": "eng/pipelines/azure-typespec-assessment.yml extends /eng/pipelines/templates/stages/1es-redirect.yml, which ignores root-level 'variables:' entries (- name: SkillBranch value: ${{ parameters.SkillBranch }}) instead of forwarding them into child stage jobs, and eng/pipelines/*.yml is a Protected File.",
+  "preventionRule": "1) When an eval-case PR depends on an unmerged skill-production fix PR, run Pipeline 8404 once without the fix (proving Red-Before-Fix in CI) and once on a temporary integration branch merging the skill-fix tip + eval-case tip (proving 100% Green-After-Fix in CI), then delete the temporary branch while keeping atomic PR branches strictly separated.",
+  "graduatedToTool": "tools/vally-runner.ts"
+}

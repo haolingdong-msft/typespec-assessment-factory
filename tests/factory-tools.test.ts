@@ -457,6 +457,16 @@ test("vally-runner maps remote ADO pipeline IDs (8404, 8426, 8427) and parses re
   assert.equal(isPrereleaseNodeVersion("v27.0.0-alpha.0.0.0"), true);
   assert.equal(isPrereleaseNodeVersion("v26.12.1"), false);
   assert.equal(validateEvalYamlRuntimeReadiness("defaults:\n  model: gpt-5.4\n").valid, false);
+  assert.equal(
+    validateEvalYamlRuntimeReadiness(
+      "name: azure-typespec-assessment\nstimuli:\n  - environment:\n      skills:\n        - ..\n",
+    ).valid,
+    false,
+  );
+  assert.equal(
+    validateEvalYamlRuntimeReadiness("command: npx --yes tsx scripts/run.ts\n").valid,
+    false,
+  );
   assert.equal(validateEvalYamlRuntimeReadiness("defaults:\n  model: gpt-6.1-terra\n").valid, true);
 });
 

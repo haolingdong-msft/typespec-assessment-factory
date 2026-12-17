@@ -1,7 +1,7 @@
 {
   "title": "test(assessment-evals): add mini-git fixture materializer and oracle grader harness",
   "kind": "eval-harness",
-  "status": "stack-verified",
+  "status": "in-draft-stack",
   "track": "fast-track",
   "parentEpicId": "ISS-005",
   "dependsOn": [
@@ -21,8 +21,8 @@
     "specification/",
     ".github/skills/azure-typespec-assessment/scripts/"
   ],
-  "stackId": "s01-pilot",
-  "branchName": "factory/s01/04-eval-oracle-harness",
+  "stackId": "s02-4pr-vally-benchmarks",
+  "branchName": "factory/s02/01-eval-oracle-harness",
   "id": "ISS-006",
   "number": 6,
   "verdicts": [
@@ -37,5 +37,8 @@
     }
   ],
   "createdAt": "2026-12-16T10:25:03.175Z",
-  "updatedAt": "2026-12-16T13:27:13.330Z"
+  "updatedAt": "2026-12-17T03:09:08.560Z",
+  "githubIssueUrl": "https://github.com/haolingdong-msft/typespec-assessment-factory/issues/6",
+  "draftPrNumber": 49129,
+  "draftPrUrl": "https://github.com/Azure/azure-rest-api-specs/pull/49129"
 }

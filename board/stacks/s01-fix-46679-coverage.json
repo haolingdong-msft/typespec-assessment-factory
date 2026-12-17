@@ -1,0 +1,63 @@
+{
+  "stackId": "s01-fix-46679-coverage",
+  "epicId": "ISS-001",
+  "title": "Task 1: Fix PR #46679 spurious partial coverage (@previewVersion & tspconfig)",
+  "baseRef": "main",
+  "baseCommit": "99c9cd5415d3e1e6b933adecf7cb2e188b250fec",
+  "createdAt": "2026-12-17T03:09:24.947Z",
+  "updatedAt": "2026-12-17T03:09:24.948Z",
+  "layers": [
+    {
+      "layerIndex": 1,
+      "issueId": "ISS-002",
+      "title": "[TypeSpec Assessment] Document version-decorator and tspconfig hunk coverage",
+      "branchName": "factory/s01/01-design-coverage-policy",
+      "baseBranch": "main",
+      "headSha": "77f9c2543a4f2ca121d437f73747d2f61e146163",
+      "localCheckPassed": true,
+      "negativeVariantCheckPassed": true,
+      "freshJudgeApproved": true,
+      "draftPrNumber": 49126,
+      "draftPrUrl": "https://github.com/Azure/azure-rest-api-specs/pull/49126",
+      "status": "in-stack"
+    },
+    {
+      "layerIndex": 2,
+      "issueId": "ISS-003",
+      "title": "[TypeSpec Assessment] Include previewVersion and versioned in representedDecorators",
+      "branchName": "factory/s01/02-fix-preview-version-decorator",
+      "baseBranch": "factory/s01/01-design-coverage-policy",
+      "headSha": "e784e8688386c43227303b530937bcb5783c6a0c",
+      "localCheckPassed": true,
+      "negativeVariantCheckPassed": true,
+      "freshJudgeApproved": true,
+      "draftPrNumber": 49127,
+      "draftPrUrl": "https://github.com/Azure/azure-rest-api-specs/pull/49127",
+      "status": "in-stack"
+    },
+    {
+      "layerIndex": 3,
+      "issueId": "ISS-004",
+      "title": "[TypeSpec Assessment] Classify tspconfig.yaml supporting hunks deterministically",
+      "branchName": "factory/s01/03-fix-tspconfig-coverage",
+      "baseBranch": "factory/s01/02-fix-preview-version-decorator",
+      "headSha": "38aea73e4c4a2a157b64381c79743d643e6df713",
+      "localCheckPassed": true,
+      "negativeVariantCheckPassed": true,
+      "freshJudgeApproved": true,
+      "draftPrNumber": 49128,
+      "draftPrUrl": "https://github.com/Azure/azure-rest-api-specs/pull/49128",
+      "status": "in-stack"
+    }
+  ],
+  "stackTipGate": {
+    "evaluatedHeadSha": "38aea73e4c4a2a157b64381c79743d643e6df713",
+    "vallyPassed": true,
+    "vallySummary": "34/34 vitest files (624 tests) passed",
+    "baselineRunRequired": true,
+    "baselinePassed": true,
+    "baselineSummary": "Live PR #46679 deterministic check passed in 79.4s (vs 72.3s warm baseline); inferenceRequests 6 -> 4 (0 coverage-blocking hunks)",
+    "spawnedIssueIds": [],
+    "evaluatedAt": "2026-12-17T03:09:24.947Z"
+  }
+}

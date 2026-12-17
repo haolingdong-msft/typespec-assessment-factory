@@ -1,0 +1,91 @@
+{
+  "stackId": "s02-4pr-vally-benchmarks",
+  "epicId": "ISS-005",
+  "title": "Task 2: Distill 4-PR canonical baseline (#43918, #44288, #44988, #46679) into atomic Vally cases",
+  "baseRef": "main",
+  "baseCommit": "99c9cd5415d3e1e6b933adecf7cb2e188b250fec",
+  "createdAt": "2026-12-17T03:09:24.956Z",
+  "updatedAt": "2026-12-17T03:09:24.958Z",
+  "layers": [
+    {
+      "layerIndex": 1,
+      "issueId": "ISS-006",
+      "title": "[TypeSpec Assessment] Add sandboxed fixture materializer and oracle grader",
+      "branchName": "factory/s02/01-eval-oracle-harness",
+      "baseBranch": "main",
+      "headSha": "b6442664e18",
+      "localCheckPassed": true,
+      "negativeVariantCheckPassed": true,
+      "freshJudgeApproved": true,
+      "draftPrNumber": 49129,
+      "draftPrUrl": "https://github.com/Azure/azure-rest-api-specs/pull/49129",
+      "status": "in-stack"
+    },
+    {
+      "layerIndex": 2,
+      "issueId": "ISS-007",
+      "title": "[TypeSpec Assessment] Add Vally benchmark case 001 from PR #43918",
+      "branchName": "factory/s02/02-case-43918-safe-version",
+      "baseBranch": "factory/s02/01-eval-oracle-harness",
+      "headSha": "78d9e79a7d1",
+      "localCheckPassed": true,
+      "negativeVariantCheckPassed": true,
+      "freshJudgeApproved": true,
+      "draftPrNumber": 49130,
+      "draftPrUrl": "https://github.com/Azure/azure-rest-api-specs/pull/49130",
+      "status": "in-stack"
+    },
+    {
+      "layerIndex": 3,
+      "issueId": "ISS-008",
+      "title": "[TypeSpec Assessment] Add Vally benchmark case 002 from PR #44288",
+      "branchName": "factory/s02/03-case-44288-existing-breaking",
+      "baseBranch": "factory/s02/02-case-43918-safe-version",
+      "headSha": "4e6ac4d9fd1",
+      "localCheckPassed": true,
+      "negativeVariantCheckPassed": true,
+      "freshJudgeApproved": true,
+      "draftPrNumber": 49131,
+      "draftPrUrl": "https://github.com/Azure/azure-rest-api-specs/pull/49131",
+      "status": "in-stack"
+    },
+    {
+      "layerIndex": 4,
+      "issueId": "ISS-009",
+      "title": "[TypeSpec Assessment] Add Vally benchmark case 003 from PR #44988",
+      "branchName": "factory/s02/04-case-44988-multidim-docs",
+      "baseBranch": "factory/s02/03-case-44288-existing-breaking",
+      "headSha": "fe994187a69",
+      "localCheckPassed": true,
+      "negativeVariantCheckPassed": true,
+      "freshJudgeApproved": true,
+      "draftPrNumber": 49132,
+      "draftPrUrl": "https://github.com/Azure/azure-rest-api-specs/pull/49132",
+      "status": "in-stack"
+    },
+    {
+      "layerIndex": 5,
+      "issueId": "ISS-010",
+      "title": "[TypeSpec Assessment] Add Vally benchmark case 004 from PR #46679",
+      "branchName": "factory/s02/05-case-46679-complete-coverage",
+      "baseBranch": "factory/s02/04-case-44988-multidim-docs",
+      "headSha": "6c94cb4898e",
+      "localCheckPassed": true,
+      "negativeVariantCheckPassed": true,
+      "freshJudgeApproved": true,
+      "draftPrNumber": 49133,
+      "draftPrUrl": "https://github.com/Azure/azure-rest-api-specs/pull/49133",
+      "status": "in-stack"
+    }
+  ],
+  "stackTipGate": {
+    "evaluatedHeadSha": "6c94cb4898e",
+    "vallyPassed": true,
+    "vallySummary": "vally lint --strict passed (skill + all 4 cases); 4/4 isolated Vally sandboxes & 6-variant negative oracle proofs passed",
+    "baselineRunRequired": false,
+    "baselinePassed": true,
+    "baselineSummary": "eval-only stack (zero production scripts/ touched)",
+    "spawnedIssueIds": [],
+    "evaluatedAt": "2026-12-17T03:09:24.956Z"
+  }
+}

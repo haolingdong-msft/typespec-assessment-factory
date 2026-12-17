@@ -1,7 +1,7 @@
 {
   "title": "fix(assessment): include @previewVersion and @versioned in representedDecorators",
   "kind": "skill-gap",
-  "status": "stack-verified",
+  "status": "in-draft-stack",
   "track": "fast-track",
   "parentEpicId": "ISS-001",
   "dependsOn": [
@@ -26,7 +26,7 @@
     "specification/",
     ".github/skills/azure-typespec-assessment/evals/"
   ],
-  "stackId": "s01-pilot",
+  "stackId": "s01-fix-46679-coverage",
   "branchName": "factory/s01/02-fix-preview-version-decorator",
   "id": "ISS-003",
   "number": 3,
@@ -42,5 +42,8 @@
     }
   ],
   "createdAt": "2026-12-16T10:25:03.130Z",
-  "updatedAt": "2026-12-16T13:27:13.364Z"
+  "updatedAt": "2026-12-17T03:08:35.093Z",
+  "githubIssueUrl": "https://github.com/haolingdong-msft/typespec-assessment-factory/issues/3",
+  "draftPrNumber": 49127,
+  "draftPrUrl": "https://github.com/Azure/azure-rest-api-specs/pull/49127"
 }

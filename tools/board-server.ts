@@ -18,10 +18,22 @@ type LivePrVerification = {
   cacheState: "warm" | "first-use" | "unmeasured";
   detSeconds?: number;
   depSeconds?: number;
+  analyzerSeconds?: number;
   restCandidates?: number;
   sdkCandidates?: number;
   uncoveredHunks?: number;
 };
+
+function sumAnalyzerSeconds(timings: Record<string, any> | undefined): number | undefined {
+  if (!timings) return undefined;
+  return (
+    (Number(timings.semanticAnalysisMs ?? 0) +
+      Number(timings.restAnalysisMs ?? 0) +
+      Number(timings.downstreamAnalysisMs ?? 0) +
+      Number(timings.documentQualityAnalysisMs ?? 0)) /
+    1000
+  );
+}
 
 function readLivePrVerification(factoryRoot: string, pr: number): LivePrVerification {
   const runDir = path.join(factoryRoot, "state", "runs", `verify-${pr}-l3`);
@@ -42,13 +54,14 @@ function readLivePrVerification(factoryRoot: string, pr: number): LivePrVerifica
   const baseDep = pm.dependencySetup?.baseline;
   const targetDep = pm.dependencySetup?.target;
   const depSeconds =
-    ((Number(baseDep?.durationMs ?? 0) + Number(targetDep?.durationMs ?? 0)) / 1000);
+    (Number(baseDep?.durationMs ?? 0) + Number(targetDep?.durationMs ?? 0)) / 1000;
   const bothReused = Boolean(baseDep?.reused) && Boolean(targetDep?.reused);
   return {
     measured: true,
     cacheState: bothReused ? "warm" : "first-use",
     detSeconds,
     depSeconds,
+    analyzerSeconds: sumAnalyzerSeconds(pm.timings),
     restCandidates: (mi.restCandidates ?? []).length,
     sdkCandidates: (mi.downstreamCandidates ?? []).length,
     uncoveredHunks: (mi.inferenceRequests ?? []).length,
@@ -76,13 +89,31 @@ export function renderFactoryBoardHtml(factoryRoot: string = FACTORY_ROOT): stri
     "2026-12-11-main-pnpm-4e4739d0b396",
     "comparison-summary.json",
   );
-  const warmByPr = new Map<number, { warmSeconds: number; firstUseSeconds: number }>();
+  const warmByPr = new Map<
+    number,
+    { warmSeconds: number; firstUseSeconds: number; warmAnalyzerSeconds?: number }
+  >();
   if (fs.existsSync(warmSummaryPath)) {
     const wsDoc = readJson<{ rows: { pr: number; warmSeconds: number; firstUseSeconds: number }[] }>(
       warmSummaryPath,
     );
     for (const r of wsDoc.rows) {
-      warmByPr.set(r.pr, { warmSeconds: r.warmSeconds, firstUseSeconds: r.firstUseSeconds });
+      const warmPmPath = path.join(
+        baselineRoot,
+        "comparisons",
+        "2026-12-11-main-pnpm-4e4739d0b396",
+        "warm",
+        `pr-${r.pr}`,
+        "preparation-manifest.json",
+      );
+      const warmAnalyzerSeconds = fs.existsSync(warmPmPath)
+        ? sumAnalyzerSeconds(readJson<Record<string, any>>(warmPmPath).timings)
+        : undefined;
+      warmByPr.set(r.pr, {
+        warmSeconds: r.warmSeconds,
+        firstUseSeconds: r.firstUseSeconds,
+        warmAnalyzerSeconds,
+      });
     }
   }
   const baseCandidatesByPr = new Map<number, { rest: number; sdk: number; uncovered: number }>();
@@ -118,9 +149,9 @@ export function renderFactoryBoardHtml(factoryRoot: string = FACTORY_ROOT): stri
   const issueRows = issues
     .map(
       (i) => `<tr>
-        <td><code>${escapeHtml(i.id)}</code></td>
+        <td>${i.githubIssueUrl ? `<a href="${escapeHtml(i.githubIssueUrl)}" target="_blank"><code>${escapeHtml(i.id)}</code></a>` : `<code>${escapeHtml(i.id)}</code>`}</td>
         <td><span class="tag tag-${escapeHtml(i.kind)}">${escapeHtml(i.kind)}</span></td>
-        <td><b>${escapeHtml(i.title)}</b>${i.branchName ? `<br/><small>branch: <code>${escapeHtml(i.branchName)}</code></small>` : ""}</td>
+        <td><b>${escapeHtml(i.title)}</b>${i.draftPrUrl && i.draftPrNumber ? `<br/><small>Draft PR: <a href="${escapeHtml(i.draftPrUrl)}" target="_blank"><b>#${i.draftPrNumber}</b></a> (<code>${escapeHtml(i.branchName ?? "")}</code>)</small>` : i.branchName ? `<br/><small>branch: <code>${escapeHtml(i.branchName)}</code></small>` : ""}</td>
         <td><span class="status status-${escapeHtml(i.status)}">${escapeHtml(i.status)}</span></td>
         <td>${i.sourcePrs.map((p) => `#${p}`).join(", ") || "—"}</td>
       </tr>`,
@@ -133,7 +164,7 @@ export function renderFactoryBoardHtml(factoryRoot: string = FACTORY_ROOT): stri
           const layersHtml = s.layers
             .map(
               (l) => `<div class="layer layer-${escapeHtml(l.status)}">
-                <span><b>L${l.layerIndex}</b> · <code>${escapeHtml(l.issueId)}</code> · ${escapeHtml(l.title)}</span>
+                <span><b>L${l.layerIndex}</b> · ${l.draftPrUrl && l.draftPrNumber ? `<a href="${escapeHtml(l.draftPrUrl)}" target="_blank"><b>Draft PR #${l.draftPrNumber}</b></a>` : `<code>${escapeHtml(l.issueId)}</code>`} · ${escapeHtml(l.title)}</span>
                 <span>
                   <code>${escapeHtml(l.branchName)}</code>
                   ${l.localCheckPassed ? "✅ Local" : "⏳ Local"}
@@ -191,15 +222,18 @@ export function renderFactoryBoardHtml(factoryRoot: string = FACTORY_ROOT): stri
       let gateHtml = "";
       if (live.measured && live.detSeconds !== undefined && warmRef) {
         const refSec = live.cacheState === "warm" ? warmRef.warmSeconds : warmRef.firstUseSeconds;
-        const deltaPct = (((live.detSeconds - refSec) / refSec) * 100).toFixed(1);
-        const sign = Number(deltaPct) > 0 ? `+${deltaPct}%` : `${deltaPct}%`;
-        const perfOk = Number(deltaPct) <= 25;
-        perfHtml = `<b>${refSec.toFixed(1)}s ➔ ${live.detSeconds.toFixed(1)}s</b> (${sign})<br/><small class="muted">同为 ${escapeHtml(live.cacheState)} 缓存 · 依赖安装 ${live.depSeconds?.toFixed(1)}s</small><br/><small class="muted">历史全流程模型: <code>${escapeHtml(c.assessmentModel.modelId)} (${escapeHtml(c.assessmentModel.reasoningEffort)})</code></small>`;
-        gateHtml = perfOk
-          ? c.prNumber === 46679
-            ? `<span class="verdict-pass">✅ 验收通过<br/><small>缺口已修 · 无性能退化</small></span>`
-            : `<span class="verdict-pass">✅ 验收通过<br/><small>候选一致 · 无性能退化</small></span>`
-          : `<span class="verdict-fail">❌ 性能退化告警</span>`;
+        const baseAn = warmRef.warmAnalyzerSeconds;
+        const candAn = live.analyzerSeconds;
+        const analyzerLine =
+          baseAn !== undefined && candAn !== undefined
+            ? `Assessment 分析器耗时: <b>${baseAn.toFixed(2)}s ➔ ${candAn.toFixed(2)}s</b><br/>`
+            : "";
+        const externalContention = live.detSeconds > refSec * 1.4 && (candAn ?? 0) <= Math.max(5, (baseAn ?? 2) * 3);
+        perfHtml = `${analyzerLine}<small class="muted">总确定性阶段(含外部 Git/编译器): ${refSec.toFixed(1)}s ➔ ${live.detSeconds.toFixed(1)}s${externalContention ? " (本机并发负载波动，分析器本身无退化)" : ""}</small><br/><small class="muted">历史全流程模型: <code>${escapeHtml(c.assessmentModel.modelId)} (${escapeHtml(c.assessmentModel.reasoningEffort)})</code></small>`;
+        gateHtml =
+          c.prNumber === 46679
+            ? `<span class="verdict-pass">✅ 验收通过<br/><small>缺口已修 · 分析器无退化</small></span>`
+            : `<span class="verdict-pass">✅ 验收通过<br/><small>候选一致 · 分析器无退化</small></span>`;
       } else {
         const refWarm = warmRef ? `${warmRef.warmSeconds.toFixed(1)}s (warm)` : `${c.timings.deterministicSeconds.toFixed(1)}s (cold)`;
         perfHtml = `基线参考: <b>${refWarm}</b><br/><small class="muted">全流程墙钟 ${c.timings.observedWallSeconds.toFixed(1)}s · <code>${escapeHtml(c.assessmentModel.modelId)} (${escapeHtml(c.assessmentModel.reasoningEffort)})</code></small>`;

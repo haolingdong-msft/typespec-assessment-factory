@@ -1,7 +1,7 @@
 {
   "title": "test(assessment-evals): add Vally case 002 from PR #44288 (existing-version REST & SDK breaking)",
   "kind": "eval-case",
-  "status": "stack-verified",
+  "status": "in-draft-stack",
   "track": "fast-track",
   "parentEpicId": "ISS-005",
   "dependsOn": [
@@ -25,8 +25,8 @@
     "specification/",
     ".github/skills/azure-typespec-assessment/scripts/"
   ],
-  "stackId": "s01-pilot",
-  "branchName": "factory/s01/06-case-44288-existing-breaking",
+  "stackId": "s02-4pr-vally-benchmarks",
+  "branchName": "factory/s02/03-case-44288-existing-breaking",
   "id": "ISS-008",
   "number": 8,
   "verdicts": [
@@ -41,5 +41,8 @@
     }
   ],
   "createdAt": "2026-12-16T10:25:03.204Z",
-  "updatedAt": "2026-12-16T13:27:13.342Z"
+  "updatedAt": "2026-12-17T03:09:16.864Z",
+  "githubIssueUrl": "https://github.com/haolingdong-msft/typespec-assessment-factory/issues/8",
+  "draftPrNumber": 49131,
+  "draftPrUrl": "https://github.com/Azure/azure-rest-api-specs/pull/49131"
 }

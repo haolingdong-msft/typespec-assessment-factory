@@ -37,7 +37,13 @@
         "productionSubpaths": ["SKILL.md", "references", "scripts", "tests", "docs"],
         "benchmarkSubpath": "evals",
         "prTitlePrefix": "[TypeSpec Assessment]",
-        "stackTipGate": "vally-plus-4pr-baseline"
+        "stackTipGate": "vally-plus-4pr-baseline",
+        "adoPipelines": {
+          "org": "https://dev.azure.com/azure-sdk",
+          "project": "internal",
+          "benchmarkDefinitionId": 8404,
+          "yamlPath": "eng/pipelines/azure-typespec-assessment.yml"
+        }
       },
       "author": {
         "displayName": "Azure TypeSpec Author (+ SDK Naming)",
@@ -46,7 +52,14 @@
         "productionSubpaths": ["SKILL.md", "references", "agentic-doc-refinement"],
         "benchmarkSubpath": "evaluate",
         "prTitlePrefix": "[TypeSpec Author]",
-        "stackTipGate": "vally-suites-and-author-tests"
+        "stackTipGate": "vally-suites-and-author-tests",
+        "adoPipelines": {
+          "org": "https://dev.azure.com/azure-sdk",
+          "project": "internal",
+          "benchmarkDefinitionId": 8426,
+          "noSkillDefinitionId": 8427,
+          "yamlPath": "eng/pipelines/azure-typespec-author-benchmark.yml"
+        }
       }
     }
   },

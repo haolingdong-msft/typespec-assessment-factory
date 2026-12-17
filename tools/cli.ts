@@ -6,6 +6,11 @@ import { renderFactoryBoardHtml, serveFactoryBoard } from "./board-server.ts";
 import { mineCanonicalBaselineIntoKb } from "./kb-miner.ts";
 import { runMetaEvolutionSweep } from "./meta-evolver.ts";
 import { createAndScheduleSprintIssue } from "./sprint-board.ts";
+import {
+  buildRemoteAdoPipelineCommand,
+  runLocalVallyEval,
+  validateEvalYamlRuntimeReadiness,
+} from "./vally-runner.ts";
 import { FACTORY_ROOT } from "./workflow-state.ts";
 
 async function main() {
@@ -42,6 +47,50 @@ async function main() {
     }
     const created = createAndScheduleSprintIssue({ title, body, target, kind }, { factoryRoot: FACTORY_ROOT, dryRun });
     console.log(JSON.stringify({ status: "ok", ...created }, null, 2));
+    return;
+  }
+
+  if (command === "check-eval-yaml") {
+    const idx = rest.indexOf("--file");
+    if (idx < 0 || !rest[idx + 1]) {
+      throw new Error("check-eval-yaml requires --file <path-to-eval.yaml>");
+    }
+    const file = path.resolve(rest[idx + 1]);
+    const fsMod = await import("node:fs");
+    const check = validateEvalYamlRuntimeReadiness(fsMod.readFileSync(file, "utf8"), path.basename(file));
+    console.log(JSON.stringify(check, null, 2));
+    if (!check.valid) process.exit(1);
+    return;
+  }
+
+  if (command === "run-vally") {
+    const argVal = (flag: string) => {
+      const idx = rest.indexOf(flag);
+      return idx >= 0 ? rest[idx + 1] : undefined;
+    };
+    const worktreePath = argVal("--worktree") ?? path.join(FACTORY_ROOT, "state", "worktrees", "s01-pilot");
+    const evalSpec = argVal("--eval");
+    const outputDir = argVal("--output-dir") ?? path.join(FACTORY_ROOT, "state", "runs", `vally-${Date.now()}`);
+    const model = argVal("--model");
+    if (!evalSpec) {
+      throw new Error("run-vally requires --eval <path-relative-to-.github/skills>");
+    }
+    const verdict = runLocalVallyEval({ worktreePath, evalSpecs: [evalSpec], outputDir, model }, FACTORY_ROOT);
+    console.log(JSON.stringify(verdict, null, 2));
+    if (!verdict.passed) process.exit(1);
+    return;
+  }
+
+  if (command === "ado-eval-cmd") {
+    const argVal = (flag: string) => {
+      const idx = rest.indexOf(flag);
+      return idx >= 0 ? rest[idx + 1] : undefined;
+    };
+    const target = (argVal("--target") ?? "assessment") as TargetProductId;
+    const branchName = argVal("--branch") ?? "main";
+    const skillBranch = argVal("--skill-branch");
+    const noSkill = rest.includes("--no-skill");
+    console.log(JSON.stringify(buildRemoteAdoPipelineCommand({ target, branchName, skillBranch, noSkill }), null, 2));
     return;
   }
 
@@ -93,7 +142,7 @@ async function main() {
   }
 
   throw new Error(
-    `Unknown command '${command}'. Supported: status | file-issue | mine-baseline | mine-author | evolve | render-board | serve-board`,
+    `Unknown command '${command}'. Supported: status | file-issue | check-eval-yaml | run-vally | ado-eval-cmd | mine-baseline | mine-author | evolve | render-board | serve-board`,
   );
 }
 

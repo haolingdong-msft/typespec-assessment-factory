@@ -16,8 +16,8 @@ Every worker session, gate, and factory self-improvement must preserve these inv
    - `1 eval harness change`, `1 benchmark case`, or `1 root-cause skill fix` = `1 atomic Issue` = `1 Draft PR layer`.
    - All PRs targeting `Azure/azure-rest-api-specs` remain **Draft** (`--draft`), omit any `copilot-assessment` block, and **must include `Fixes Azure/azure-sdk-tools#<number>`** so GitHub natively links each PR to its Sprint board issue.
 6. **Every check must be able to fail (Negative-Variant / Negative-Baseline Proof)**:
-   - Assessment cases: every `oracle.json` must pass against valid output AND deterministically fail against >= 3 broken variants.
-   - Authoring cases: every `forced` authoring eval with deterministic file/compile/AST graders must prove the unedited starting `fixture/` fails those checks before authoring edits run (`proveAuthorFixtureBaselineFailsForcedChecks`).
+   - Assessment cases: every `oracle.json` must pass against valid output, deterministically fail against >= 3 broken variants, AND pass a **real `vally eval` execution (`results.jsonl` verdict)** locally (via `tools/vally-runner.ts`) or on ADO Pipeline `8404` before marking a benchmark PR verified (`--mode deterministic` alone is never sufficient).
+   - Authoring cases: every `forced` authoring eval with deterministic file/compile/AST graders must prove the unedited starting `fixture/` fails those checks before authoring edits run (`proveAuthorFixtureBaselineFailsForcedChecks`) AND pass a real `vally eval` run (locally or on ADO Pipelines `8426`/`8427`).
 7. **Two-tier verification & historical baseline preservation**:
    - Individual layers run fast targeted checks (`vitest` / `vally lint` / single-case check) + a fresh-session independent judge review bound to the exact `headSha`.
    - Stack-tip runs the full Vally suite plus the 4-PR performance & quality baseline (`#46679, #44988, #44288, #43918`), recording `execution-parameters.json` (including coordinator & assessment model IDs + reasoning effort) in a new comparison snapshot without overwriting `2026-12-11-main-4e4739d0b396`.

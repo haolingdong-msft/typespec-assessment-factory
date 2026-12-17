@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "trapId": "trap-e2e-vally-and-runtime-preflight",
+  "title": "Benchmark cases must pass real E2E vally eval (local stable Node or ADO 8404/8426/8427) and preflight model availability",
+  "stage": "vally-execution",
+  "provenance": "Case 001 local vally eval runs (2026-12-17): Node v27.0.0-alpha rejection & retired gpt-5.4 failure",
+  "symptom": "Cases that passed vally lint --strict and --mode deterministic failed in real vally eval due to copilot-sdk rejecting Node 27-alpha and session.create rejecting retired model 'gpt-5.4'.",
+  "rootCause": "Static lint and deterministic coordinator checks do not invoke copilot-sdk or Stage 2/finalization.",
+  "preventionRule": "1) Reject retired models (such as gpt-5.4) deterministically before running Vally; 2) Auto-select a stable non-prerelease Node >=24 executable when spawning vally-cli locally; 3) Require a real vally eval pass verdict (results.jsonl locally or ADO pipelines 8404/8426/8427 remotely) before approving any benchmark case PR.",
+  "graduatedToTool": "tools/vally-runner.ts"
+}

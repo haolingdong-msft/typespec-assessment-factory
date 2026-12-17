@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "trapId": "trap-never-use-npx-tsx-for-node24-ts",
+  "title": "Eval prompts must explicitly instruct executing .ts scripts with node (never npx/tsx)",
+  "stage": "vally-execution",
+  "provenance": "Case 001 local vally eval events.jsonl trace (2026-12-17)",
+  "symptom": "Agent inside vally eval times out after 900s waiting on powershell when running run-assessment-analysis.ts.",
+  "rootCause": "Without an explicit 'node <script>.ts' instruction, the evaluated agent ran 'npx --yes tsx run-assessment-analysis.ts', which hung attempting to download tsx from npm in corporate/1ES environments.",
+  "preventionRule": "Explicitly instruct in headless eval prompts: execute all skill .ts scripts directly with 'node' (Node 24 native TypeScript stripping) and never use npx or tsx.",
+  "graduatedToTool": "tools/vally-runner.ts"
+}

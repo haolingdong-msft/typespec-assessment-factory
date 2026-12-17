@@ -11,6 +11,12 @@ import {
   validateSprintIssueRequest,
 } from "../tools/sprint-board.ts";
 import {
+  buildRemoteAdoPipelineCommand,
+  isPrereleaseNodeVersion,
+  parseVallyResultsJsonl,
+  validateEvalYamlRuntimeReadiness,
+} from "../tools/vally-runner.ts";
+import {
   proveAuthorFixtureBaselineFailsForcedChecks,
   validateAuthorEvalSpec,
 } from "../tools/author-eval-validator.ts";
@@ -407,6 +413,54 @@ test("sprint-board blocks Epics, enforces Azure/azure-sdk-tools + View 48 label,
     { valid: true, linkedIssues: [17986], errors: [] },
   );
 });
+
+test("vally-runner maps remote ADO pipeline IDs (8404, 8426, 8427) and parses results.jsonl verdicts", () => {
+  const assessCmd = buildRemoteAdoPipelineCommand({
+    target: "assessment",
+    branchName: "factory/s02/05-case-46679-complete-coverage",
+    skillBranch: "factory/s01/03-fix-tspconfig-coverage",
+  });
+  assert.equal(assessCmd.definitionId, 8404);
+  assert.ok(assessCmd.command.includes("SkillBranch=factory/s01/03-fix-tspconfig-coverage"));
+
+  const authorForced = buildRemoteAdoPipelineCommand({
+    target: "author",
+    branchName: "factory/author-01",
+  });
+  assert.equal(authorForced.definitionId, 8426);
+
+  const authorNoSkill = buildRemoteAdoPipelineCommand({
+    target: "author",
+    branchName: "factory/author-01",
+    noSkill: true,
+  });
+  assert.equal(authorNoSkill.definitionId, 8427);
+
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "vally-jsonl-"));
+  try {
+    const file = path.join(tmp, "results.jsonl");
+    fs.writeFileSync(
+      file,
+      [
+        JSON.stringify({ stimulus: "case-1", passed: true, score: 1 }),
+        JSON.stringify({ stimulus: "case-2", passed: false, score: 0, error: "oracle mismatch" }),
+      ].join("\n"),
+    );
+    const parsed = parseVallyResultsJsonl(file);
+    assert.equal(parsed.totalTrials, 2);
+    assert.equal(parsed.passedTrials, 1);
+    assert.equal(parsed.failedStimuli.length, 1);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+
+  assert.equal(isPrereleaseNodeVersion("v27.0.0-alpha.0.0.0"), true);
+  assert.equal(isPrereleaseNodeVersion("v26.12.1"), false);
+  assert.equal(validateEvalYamlRuntimeReadiness("defaults:\n  model: gpt-5.4\n").valid, false);
+  assert.equal(validateEvalYamlRuntimeReadiness("defaults:\n  model: gpt-6.1-terra\n").valid, true);
+});
+
+
 
 
 

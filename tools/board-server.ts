@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
+import type { AuthorKbInventory } from "./author-kb-miner.ts";
 import { listIssues, listStacks } from "./board-store.ts";
 import type { PrKbCard } from "./kb-miner.ts";
 import { atomicWriteFile, FACTORY_ROOT, loadFactoryConfig, readJson } from "./workflow-state.ts";
@@ -141,6 +142,23 @@ export function renderFactoryBoardHtml(factoryRoot: string = FACTORY_ROOT): stri
   const toolsCount = fs.existsSync(path.join(factoryRoot, "tools"))
     ? fs.readdirSync(path.join(factoryRoot, "tools")).filter((f) => f.endsWith(".ts")).length
     : 0;
+
+  const authorSuitesPath = path.join(factoryRoot, "kb", "author", "suites.json");
+  const authorKb = fs.existsSync(authorSuitesPath)
+    ? readJson<AuthorKbInventory>(authorSuitesPath)
+    : undefined;
+  const authorSuiteRows = authorKb
+    ? Object.entries(authorKb.suites)
+        .map(
+          ([suiteName, info]) => `<tr>
+            <td><code>${escapeHtml(suiteName)}</code></td>
+            <td><b>${info.caseCount}</b> cases</td>
+            <td><small class="muted">${escapeHtml(info.caseIds.slice(0, 8).join(", "))}${info.caseIds.length > 8 ? ` (+${info.caseIds.length - 8} more)` : ""}</small></td>
+            <td><code>vally eval --suite ${escapeHtml(suiteName)}-forced</code></td>
+          </tr>`,
+        )
+        .join("\n")
+    : `<tr><td colspan="4">Run <code>node tools/cli.ts mine-author</code> to index authoring suites.</td></tr>`;
 
   const waiting = issues.filter(
     (i) => i.status === "waiting-on-human" || i.status === "stack-verified",
@@ -362,8 +380,8 @@ export function renderFactoryBoardHtml(factoryRoot: string = FACTORY_ROOT): stri
   <div class="wrap">
     <div class="hero">
       <div>
-        <h1>🏭 TypeSpec Assessment Factory — Live Operator Board</h1>
-        <p class="muted">Design Model: <code>${escapeHtml(cfg.models.design.model)} (${escapeHtml(cfg.models.design.reasoningEffort)})</code> · Implementation Model: <code>${escapeHtml(cfg.models.implementation.model)}</code></p>
+        <h1>🏭 TypeSpec Skill Factory — Live Operator Board (Assessment + Author)</h1>
+        <p class="muted">Targets: <code>azure-typespec-assessment</code> &amp; <code>azure-typespec-author (+ sdk-naming)</code> · Design: <code>${escapeHtml(cfg.models.design.model)} (${escapeHtml(cfg.models.design.reasoningEffort)})</code> · Implementation: <code>${escapeHtml(cfg.models.implementation.model)}</code></p>
       </div>
       <div class="muted">Updated: ${escapeHtml(new Date().toISOString())}</div>
     </div>
@@ -371,7 +389,7 @@ export function renderFactoryBoardHtml(factoryRoot: string = FACTORY_ROOT): stri
     <div class="kpis">
       <div class="kpi"><div class="num">${issues.length}</div><div class="lbl">Board Issues (Epics & Atomic Items)</div></div>
       <div class="kpi"><div class="num">${stacks.length}</div><div class="lbl">Active Draft PR Stacks</div></div>
-      <div class="kpi"><div class="num">${prCards.length} PRs / ${patternsCount} Pats / ${trapsCount} Traps</div><div class="lbl">Factory Knowledge Base (kb/)</div></div>
+      <div class="kpi"><div class="num">${prCards.length} Assess PRs · ${authorKb?.totalEvalFiles ?? 0} Author Evals</div><div class="lbl">Dual-Target Knowledge Base (${patternsCount} Pats · ${trapsCount} Traps)</div></div>
       <div class="kpi"><div class="num">${skillsCount} Skills / ${toolsCount} Tools</div><div class="lbl">Self-Evolving Factory Assets</div></div>
     </div>
 
@@ -410,12 +428,21 @@ export function renderFactoryBoardHtml(factoryRoot: string = FACTORY_ROOT): stri
     </div>
 
     <div class="section">
-      <h2>🧱 3. Active Stacked Draft PRs (Target: Azure/azure-rest-api-specs)</h2>
+      <h2>✍️ 3. Azure TypeSpec Author (+ SDK Naming) Benchmark Suites (${authorKb?.totalEvalFiles ?? 0} Vally Cases Indexed)</h2>
+      <p class="muted" style="margin-bottom:10px;">Guards enforced by <code>tools/author-eval-validator.ts</code>: committed <code>agent_environment: azsdk-mcp</code>, <code>check-node-dependencies.ts</code> setup preservation, <code>tsp compile</code> verification, and negative-baseline proof on starting fixtures.</p>
+      <table>
+        <thead><tr><th>Suite</th><th>Indexed Cases</th><th>Case IDs</th><th>Targeted Suite Gate</th></tr></thead>
+        <tbody>${authorSuiteRows}</tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>🧱 4. Active Stacked Draft PRs (Target: Azure/azure-rest-api-specs)</h2>
       ${stackBlocks}
     </div>
 
     <div class="section">
-      <h2>👤 4. Waiting on You & Issue Queue</h2>
+      <h2>👤 5. Waiting on You & Issue Queue</h2>
       ${waitingHtml}
       <table style="margin-top:10px;">
         <thead><tr><th>ID</th><th>Kind</th><th>Title</th><th>Status</th><th>Source PRs</th></tr></thead>

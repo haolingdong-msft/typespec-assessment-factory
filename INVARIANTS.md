@@ -9,12 +9,15 @@ Every worker session, gate, and factory self-improvement must preserve these inv
    - Ground silently in `docs/design.md`, `kb/`, and `assessment-baselines` before asking questions.
    - Lock `Done Bar`, `Hard Guardrails`, and `Track` (`fast-track` vs. `2-3 option experiment`).
    - For open/complex tasks, compare 2-3 options first, run isolated worktree experiments on the same baseline, and update `docs/design.md` before landing implementation layers.
-5. **Atomic single-responsibility Draft PR layers**:
-   - Never mix benchmark case fixtures/oracles with `azure-typespec-assessment` production script/prompt fixes in the same PR layer.
+5. **Atomic single-responsibility Draft PR layers (Multi-Target: `assessment` & `author`)**:
+   - Never mix `azure-typespec-assessment` and `azure-typespec-author` / `azure-typespec-sdk-naming` changes in the same PR layer or stack (`cross-target-forbidden`).
+   - Never mix benchmark case files (`evals/**` for Assessment; `evaluate/**` for Author) with production skill/script/refinement files in the same PR layer (`mixed-forbidden`).
+   - For `azure-typespec-author`, never commit local environment overrides (`azsdk-mcp-local` or `azsdk-mcp-mock-local`) in `evaluate/evals/*.eval.yaml`; committed files must always specify `agent_environment: azsdk-mcp`.
    - `1 eval harness change`, `1 benchmark case`, or `1 root-cause skill fix` = `1 atomic Issue` = `1 Draft PR layer`.
    - All PRs targeting `Azure/azure-rest-api-specs` remain **Draft** (`--draft`) and omit any `copilot-assessment` block.
-6. **Every check must be able to fail (Negative-Variant Proof)**:
-   - Every `oracle.json` benchmark case must pass against valid output AND deterministically fail against at least 3 broken variants (missing required finding, degraded `partial` coverage, injected `mustNotFind` false positive, or dirty target repository).
+6. **Every check must be able to fail (Negative-Variant / Negative-Baseline Proof)**:
+   - Assessment cases: every `oracle.json` must pass against valid output AND deterministically fail against >= 3 broken variants.
+   - Authoring cases: every `forced` authoring eval with deterministic file/compile/AST graders must prove the unedited starting `fixture/` fails those checks before authoring edits run (`proveAuthorFixtureBaselineFailsForcedChecks`).
 7. **Two-tier verification & historical baseline preservation**:
    - Individual layers run fast targeted checks (`vitest` / `vally lint` / single-case check) + a fresh-session independent judge review bound to the exact `headSha`.
    - Stack-tip runs the full Vally suite plus the 4-PR performance & quality baseline (`#46679, #44988, #44288, #43918`), recording `execution-parameters.json` (including coordinator & assessment model IDs + reasoning effort) in a new comparison snapshot without overwriting `2026-12-11-main-4e4739d0b396`.

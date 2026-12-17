@@ -1,14 +1,26 @@
+import path from "node:path";
+import { mineAuthorSkillIntoKb } from "./author-kb-miner.ts";
 import { listIssues, listStacks } from "./board-store.ts";
 import { renderFactoryBoardHtml, serveFactoryBoard } from "./board-server.ts";
 import { mineCanonicalBaselineIntoKb } from "./kb-miner.ts";
 import { runMetaEvolutionSweep } from "./meta-evolver.ts";
-import { FACTORY_ROOT } from "./workflow-state.ts";
+import { FACTORY_ROOT, loadFactoryConfig } from "./workflow-state.ts";
 
 async function main() {
   const [command = "status", ...rest] = process.argv.slice(2);
 
   if (command === "mine-baseline") {
     const res = mineCanonicalBaselineIntoKb(FACTORY_ROOT);
+    console.log(JSON.stringify({ status: "ok", ...res }, null, 2));
+    return;
+  }
+
+  if (command === "mine-author") {
+    const srcIdx = rest.indexOf("--specs-root");
+    const defaultWt = path.join(FACTORY_ROOT, "state", "worktrees", "s01-pilot");
+    const specsCheckoutPath =
+      srcIdx >= 0 ? rest[srcIdx + 1] : defaultWt;
+    const res = mineAuthorSkillIntoKb({ specsCheckoutPath, factoryRoot: FACTORY_ROOT });
     console.log(JSON.stringify({ status: "ok", ...res }, null, 2));
     return;
   }
@@ -61,7 +73,7 @@ async function main() {
   }
 
   throw new Error(
-    `Unknown command '${command}'. Supported: status | mine-baseline | evolve | render-board | serve-board`,
+    `Unknown command '${command}'. Supported: status | mine-baseline | mine-author | evolve | render-board | serve-board`,
   );
 }
 

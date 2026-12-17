@@ -5,6 +5,10 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import type { DraftStack } from "../tools/board-store.ts";
+import {
+  proveAuthorFixtureBaselineFailsForcedChecks,
+  validateAuthorEvalSpec,
+} from "../tools/author-eval-validator.ts";
 import { materializeFixtureGitRepo } from "../tools/fixture-harness.ts";
 import {
   checkReadOnlyGitRepo,
@@ -213,3 +217,108 @@ test("bisectStackRegression pinpoints offending layer and ejectLayerFromGitStack
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test("classifyChangedPaths supports azure-typespec-author (+ sdk-naming) and blocks cross-target mixing", () => {
+  assert.deepEqual(
+    classifyChangedPaths([
+      ".github/skills/azure-typespec-author/evaluate/evals/001099.eval.yaml",
+      ".github/skills/azure-typespec-author/evaluate/fixtures/001099/main.tsp",
+    ]),
+    { target: "author", classification: "eval-only", reasons: [] },
+  );
+
+  assert.deepEqual(
+    classifyChangedPaths([
+      ".github/skills/azure-typespec-author/SKILL.md",
+      ".github/skills/azure-typespec-author/references/validation.md",
+    ]),
+    { target: "author", classification: "skill-production-only", reasons: [] },
+  );
+
+  assert.equal(
+    classifyChangedPaths([
+      ".github/skills/azure-typespec-author/SKILL.md",
+      ".github/skills/azure-typespec-author/evaluate/evals/001005.eval.yaml",
+    ]).classification,
+    "mixed-forbidden",
+  );
+
+  assert.equal(
+    classifyChangedPaths([
+      ".github/skills/azure-typespec-assessment/SKILL.md",
+      ".github/skills/azure-typespec-author/SKILL.md",
+    ]).classification,
+    "cross-target-forbidden",
+  );
+});
+
+test("author-eval-validator catches local MCP overrides, missing guards, and vacuous starting fixtures", () => {
+  const badYaml = `
+name: azure-typespec-author-eval
+agent_environment: azsdk-mcp-local
+stimuli:
+  - name: case-forced
+    tags:
+      suite: versioning
+      mode: forced
+    agent_environment:
+      files:
+        - src: ../fixtures/001/main.tsp
+          dest: main.tsp
+`;
+  const badRes = validateAuthorEvalSpec(badYaml, "001.eval.yaml");
+  assert.equal(badRes.valid, false);
+  assert.ok(badRes.errors.some((e) => e.includes("azsdk-mcp-local")));
+  assert.ok(badRes.errors.some((e) => e.includes("check-node-dependencies.ts")));
+  assert.ok(badRes.errors.some((e) => e.includes("tsp compile")));
+
+  const goodYaml = `
+name: azure-typespec-author-eval
+agent_environment: azsdk-mcp
+stimuli:
+  - name: case-forced
+    tags:
+      suite: versioning
+      mode: forced
+    agent_environment:
+      files:
+        - src: ../fixtures/001/main.tsp
+          dest: main.tsp
+        - src: ../scripts/check-node-dependencies.ts
+          dest: check-node-dependencies.ts
+    graders:
+      - type: tool-calls
+        config:
+          disallowed:
+            - azure-sdk-mcp-azsdk_typespec_generate_authoring_plan
+      - type: run-command
+        config:
+          command: node check-node-dependencies.ts node_modules
+      - type: run-command
+        config:
+          command: tsp compile .
+`;
+  const goodRes = validateAuthorEvalSpec(goodYaml, "001.eval.yaml");
+  assert.equal(goodRes.valid, true, goodRes.errors.join("\n"));
+
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "author-fixture-proof-"));
+  try {
+    fs.writeFileSync(path.join(tmp, "main.tsp"), "namespace Microsoft.Widget;\n");
+    const vacuous = proveAuthorFixtureBaselineFailsForcedChecks({
+      fixtureDir: tmp,
+      mustExistAfterEdit: ["main.tsp"],
+    });
+    assert.equal(vacuous.proven, false);
+
+    const nonVacuous = proveAuthorFixtureBaselineFailsForcedChecks({
+      fixtureDir: tmp,
+      mustExistAfterEdit: ["examples/2026-05-01-preview/Get.json"],
+      mustMatchInFileAfterEdit: [{ relativePath: "main.tsp", pattern: /2026-05-01-preview/ }],
+    });
+    assert.equal(nonVacuous.proven, true);
+    assert.equal(nonVacuous.failingChecksCount, 2);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+

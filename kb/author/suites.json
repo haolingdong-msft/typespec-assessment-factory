@@ -1,0 +1,1067 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-17T03:44:31.582Z",
+  "skillPath": ".github/skills/azure-typespec-author",
+  "companionSkillPaths": [
+    ".github/skills/azure-typespec-sdk-naming"
+  ],
+  "totalEvalFiles": 58,
+  "suites": {
+    "versioning": {
+      "caseCount": 12,
+      "caseIds": [
+        "001001",
+        "001002",
+        "001003",
+        "001004",
+        "001005",
+        "001006",
+        "001007",
+        "001008",
+        "001009",
+        "001010",
+        "001011",
+        "001013"
+      ]
+    },
+    "armtemplate": {
+      "caseCount": 11,
+      "caseIds": [
+        "002001",
+        "002002",
+        "002003",
+        "002004",
+        "002005",
+        "002006",
+        "002007",
+        "002008",
+        "002009",
+        "002010",
+        "002011"
+      ]
+    },
+    "lro": {
+      "caseCount": 2,
+      "caseIds": [
+        "003001",
+        "003002"
+      ]
+    },
+    "decorators": {
+      "caseCount": 3,
+      "caseIds": [
+        "004001",
+        "004002",
+        "004003"
+      ]
+    },
+    "warning": {
+      "caseCount": 1,
+      "caseIds": [
+        "005001"
+      ]
+    },
+    "dataplane": {
+      "caseCount": 9,
+      "caseIds": [
+        "006001",
+        "006002",
+        "006003",
+        "006004",
+        "006005",
+        "006006",
+        "006007",
+        "006008",
+        "006009"
+      ]
+    },
+    "naming": {
+      "caseCount": 20,
+      "caseIds": [
+        "007001",
+        "007002",
+        "007003",
+        "007004",
+        "007005",
+        "007006",
+        "007007",
+        "007008",
+        "007009",
+        "007010",
+        "007011",
+        "007012",
+        "007013",
+        "007014",
+        "008001",
+        "008002",
+        "008003",
+        "008004",
+        "008005",
+        "008006"
+      ]
+    }
+  },
+  "references": [
+    "agentic-search.md",
+    "analyze-project.md",
+    "authoring-plan.md",
+    "client-configuration.md",
+    "intake.md",
+    "reference-document-links.md",
+    "validation.md"
+  ],
+  "cases": [
+    {
+      "caseId": "001001",
+      "evalFile": "001001.eval.yaml",
+      "area": "versioning",
+      "suites": [
+        "versioning"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "001-share-version-new-feature",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "001002",
+      "evalFile": "001002.eval.yaml",
+      "area": "versioning",
+      "suites": [
+        "versioning"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "001002-version-default-value",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "001003",
+      "evalFile": "001003.eval.yaml",
+      "area": "versioning",
+      "suites": [
+        "versioning"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "001-share-version-new-feature",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "001004",
+      "evalFile": "001004.eval.yaml",
+      "area": "versioning",
+      "suites": [
+        "versioning"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "001-share-version-new-feature",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "001005",
+      "evalFile": "001005.eval.yaml",
+      "area": "versioning",
+      "suites": [
+        "versioning"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "001005-version-add-preview-after-preview",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "001006",
+      "evalFile": "001006.eval.yaml",
+      "area": "versioning",
+      "suites": [
+        "versioning"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "001006-version-add-preview-after-stable",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "001007",
+      "evalFile": "001007.eval.yaml",
+      "area": "versioning",
+      "suites": [
+        "versioning"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "001007-version-add-stable-after-preview",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "001008",
+      "evalFile": "001008.eval.yaml",
+      "area": "versioning",
+      "suites": [
+        "versioning"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "001008-version-add-stable-after-stable",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "001009",
+      "evalFile": "001009.eval.yaml",
+      "area": "versioning",
+      "suites": [
+        "versioning"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "001-share-version-new-feature",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "001010",
+      "evalFile": "001010.eval.yaml",
+      "area": "versioning",
+      "suites": [
+        "versioning"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "001-share-version-new-feature",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "001011",
+      "evalFile": "001011.eval.yaml",
+      "area": "versioning",
+      "suites": [
+        "versioning"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "001-share-version-new-feature",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "001013",
+      "evalFile": "001013.eval.yaml",
+      "area": "versioning",
+      "suites": [
+        "versioning"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "001-share-version-new-feature",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "002001",
+      "evalFile": "002001.eval.yaml",
+      "area": "armtemplate",
+      "suites": [
+        "armtemplate"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "002002",
+      "evalFile": "002002.eval.yaml",
+      "area": "armtemplate",
+      "suites": [
+        "armtemplate"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "002003",
+      "evalFile": "002003.eval.yaml",
+      "area": "armtemplate",
+      "suites": [
+        "armtemplate"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "002003-ARM-define-full-update-operation",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "002004",
+      "evalFile": "002004.eval.yaml",
+      "area": "armtemplate",
+      "suites": [
+        "armtemplate"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "002004-ARM-define-extension-resource",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "002005",
+      "evalFile": "002005.eval.yaml",
+      "area": "armtemplate",
+      "suites": [
+        "armtemplate"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "002005-ARM-define-the-resource",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "002006",
+      "evalFile": "002006.eval.yaml",
+      "area": "armtemplate",
+      "suites": [
+        "armtemplate"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "002007",
+      "evalFile": "002007.eval.yaml",
+      "area": "armtemplate",
+      "suites": [
+        "armtemplate"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "002008",
+      "evalFile": "002008.eval.yaml",
+      "area": "armtemplate",
+      "suites": [
+        "armtemplate"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "002009",
+      "evalFile": "002009.eval.yaml",
+      "area": "armtemplate",
+      "suites": [
+        "armtemplate"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "002009-arm-add-patch-operation-to-resource",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "002010",
+      "evalFile": "002010.eval.yaml",
+      "area": "armtemplate",
+      "suites": [
+        "armtemplate"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "002010-arm-action-sync-operation",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "002011",
+      "evalFile": "002011.eval.yaml",
+      "area": "armtemplate",
+      "suites": [
+        "armtemplate"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "003001",
+      "evalFile": "003001.eval.yaml",
+      "area": "longrunningoperation",
+      "suites": [
+        "lro"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "003-long-running-operation-share",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "003002",
+      "evalFile": "003002.eval.yaml",
+      "area": "longrunningoperation",
+      "suites": [
+        "lro"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "004001",
+      "evalFile": "004001.eval.yaml",
+      "area": "decorators",
+      "suites": [
+        "decorators"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "004002",
+      "evalFile": "004002.eval.yaml",
+      "area": "decorators",
+      "suites": [
+        "decorators"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "004002-decorate-length-constrains-on-array-item",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "004003",
+      "evalFile": "004003.eval.yaml",
+      "area": "decorators",
+      "suites": [
+        "decorators"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "004003-delete-and-restore-operationId-decorator",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "005001",
+      "evalFile": "005001.eval.yaml",
+      "area": "warning",
+      "suites": [
+        "warning"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "005001-warning-suppress-warning",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "006001",
+      "evalFile": "006001.eval.yaml",
+      "area": "dataplane",
+      "suites": [
+        "dataplane"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "006001-dp-add-create-operation",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "006002",
+      "evalFile": "006002.eval.yaml",
+      "area": "dataplane",
+      "suites": [
+        "dataplane"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "006002-dp-add-get-operation",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "006003",
+      "evalFile": "006003.eval.yaml",
+      "area": "dataplane",
+      "suites": [
+        "dataplane"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "006003-dp-add-list-operation",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "006004",
+      "evalFile": "006004.eval.yaml",
+      "area": "dataplane",
+      "suites": [
+        "dataplane"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "006004-dp-create-resource-with-crud",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "006005",
+      "evalFile": "006005.eval.yaml",
+      "area": "dataplane",
+      "suites": [
+        "dataplane"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "006005-dp-version-add-preview",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "006006",
+      "evalFile": "006006.eval.yaml",
+      "area": "dataplane",
+      "suites": [
+        "dataplane"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "006006-dp-version-add-stable",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "006007",
+      "evalFile": "006007.eval.yaml",
+      "area": "dataplane",
+      "suites": [
+        "dataplane"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "006007-dp-version-property-added",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "006008",
+      "evalFile": "006008.eval.yaml",
+      "area": "dataplane",
+      "suites": [
+        "dataplane"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "006008-dp-version-property-removed",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "006009",
+      "evalFile": "006009.eval.yaml",
+      "area": "dataplane",
+      "suites": [
+        "dataplane"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": [
+        "006009-dp-version-property-renamed",
+        "Microsoft.Widget"
+      ]
+    },
+    {
+      "caseId": "007001",
+      "evalFile": "007001.eval.yaml",
+      "area": "naming",
+      "suites": [
+        "naming"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": []
+    },
+    {
+      "caseId": "007002",
+      "evalFile": "007002.eval.yaml",
+      "area": "naming",
+      "suites": [
+        "naming"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": []
+    },
+    {
+      "caseId": "007003",
+      "evalFile": "007003.eval.yaml",
+      "area": "naming",
+      "suites": [
+        "naming"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": []
+    },
+    {
+      "caseId": "007004",
+      "evalFile": "007004.eval.yaml",
+      "area": "naming",
+      "suites": [
+        "naming"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": []
+    },
+    {
+      "caseId": "007005",
+      "evalFile": "007005.eval.yaml",
+      "area": "naming",
+      "suites": [
+        "naming"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": []
+    },
+    {
+      "caseId": "007006",
+      "evalFile": "007006.eval.yaml",
+      "area": "naming",
+      "suites": [
+        "naming"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": []
+    },
+    {
+      "caseId": "007007",
+      "evalFile": "007007.eval.yaml",
+      "area": "naming",
+      "suites": [
+        "naming"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": []
+    },
+    {
+      "caseId": "007008",
+      "evalFile": "007008.eval.yaml",
+      "area": "naming",
+      "suites": [
+        "naming"
+      ],
+      "modes": [
+        "trigger",
+        "forced",
+        "no-skill"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": []
+    },
+    {
+      "caseId": "007009",
+      "evalFile": "007009.eval.yaml",
+      "area": "naming",
+      "suites": [
+        "naming"
+      ],
+      "modes": [
+        "trigger"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": []
+    },
+    {
+      "caseId": "007010",
+      "evalFile": "007010.eval.yaml",
+      "area": "naming",
+      "suites": [
+        "naming"
+      ],
+      "modes": [
+        "trigger"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": []
+    },
+    {
+      "caseId": "007011",
+      "evalFile": "007011.eval.yaml",
+      "area": "naming",
+      "suites": [
+        "naming"
+      ],
+      "modes": [
+        "trigger"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": []
+    },
+    {
+      "caseId": "007012",
+      "evalFile": "007012.eval.yaml",
+      "area": "naming",
+      "suites": [
+        "naming"
+      ],
+      "modes": [
+        "trigger"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": []
+    },
+    {
+      "caseId": "007013",
+      "evalFile": "007013.eval.yaml",
+      "area": "naming",
+      "suites": [
+        "naming"
+      ],
+      "modes": [
+        "trigger"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": []
+    },
+    {
+      "caseId": "007014",
+      "evalFile": "007014.eval.yaml",
+      "area": "naming",
+      "suites": [
+        "naming"
+      ],
+      "modes": [
+        "trigger"
+      ],
+      "agentEnvironment": "azsdk-mcp",
+      "fixturesReferenced": []
+    },
+    {
+      "caseId": "008001",
+      "evalFile": "008001.eval.yaml",
+      "area": "naming",
+      "suites": [
+        "naming"
+      ],
+      "modes": [
+        "forced"
+      ],
+      "agentEnvironment": "unknown",
+      "fixturesReferenced": []
+    },
+    {
+      "caseId": "008002",
+      "evalFile": "008002.eval.yaml",
+      "area": "naming",
+      "suites": [
+        "naming"
+      ],
+      "modes": [
+        "forced"
+      ],
+      "agentEnvironment": "unknown",
+      "fixturesReferenced": []
+    },
+    {
+      "caseId": "008003",
+      "evalFile": "008003.eval.yaml",
+      "area": "naming",
+      "suites": [
+        "naming"
+      ],
+      "modes": [
+        "forced"
+      ],
+      "agentEnvironment": "unknown",
+      "fixturesReferenced": []
+    },
+    {
+      "caseId": "008004",
+      "evalFile": "008004.eval.yaml",
+      "area": "naming",
+      "suites": [
+        "naming"
+      ],
+      "modes": [
+        "forced"
+      ],
+      "agentEnvironment": "unknown",
+      "fixturesReferenced": []
+    },
+    {
+      "caseId": "008005",
+      "evalFile": "008005.eval.yaml",
+      "area": "naming",
+      "suites": [
+        "naming"
+      ],
+      "modes": [
+        "forced"
+      ],
+      "agentEnvironment": "unknown",
+      "fixturesReferenced": []
+    },
+    {
+      "caseId": "008006",
+      "evalFile": "008006.eval.yaml",
+      "area": "naming",
+      "suites": [
+        "naming"
+      ],
+      "modes": [
+        "forced"
+      ],
+      "agentEnvironment": "unknown",
+      "fixturesReferenced": []
+    }
+  ]
+}

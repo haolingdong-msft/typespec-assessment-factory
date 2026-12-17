@@ -7,7 +7,27 @@
     "repo": "azure-rest-api-specs",
     "localPath": "C:\\workspace\\azure-rest-api-specs",
     "baseBranch": "origin/main",
-    "skillSubpath": ".github/skills/azure-typespec-assessment"
+    "skillSubpath": ".github/skills/azure-typespec-assessment",
+    "targets": {
+      "assessment": {
+        "displayName": "Azure TypeSpec Assessment",
+        "skillSubpath": ".github/skills/azure-typespec-assessment",
+        "companionSkillSubpaths": [],
+        "productionSubpaths": ["SKILL.md", "references", "scripts", "tests", "docs"],
+        "benchmarkSubpath": "evals",
+        "prTitlePrefix": "[TypeSpec Assessment]",
+        "stackTipGate": "vally-plus-4pr-baseline"
+      },
+      "author": {
+        "displayName": "Azure TypeSpec Author (+ SDK Naming)",
+        "skillSubpath": ".github/skills/azure-typespec-author",
+        "companionSkillSubpaths": [".github/skills/azure-typespec-sdk-naming"],
+        "productionSubpaths": ["SKILL.md", "references", "agentic-doc-refinement"],
+        "benchmarkSubpath": "evaluate",
+        "prTitlePrefix": "[TypeSpec Author]",
+        "stackTipGate": "vally-suites-and-author-tests"
+      }
+    }
   },
   "baselineArchive": {
     "indexPath": "C:\\workspace\\azure-rest-api-specs\\.git\\assessment-baselines\\latest.json",

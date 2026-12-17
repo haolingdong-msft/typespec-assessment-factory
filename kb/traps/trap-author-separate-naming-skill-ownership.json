@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "trapId": "trap-author-separate-naming-skill-ownership",
+  "title": "Keep client.tsp SDK naming rules in azure-typespec-sdk-naming, never duplicated in azure-typespec-author",
+  "stage": "kb-mining",
+  "provenance": ".github/skills/azure-typespec-author/SKILL.md:50-51,64-66",
+  "symptom": "Naming guidance drifts between authoring Step 4 and direct client.tsp overrides.",
+  "rootCause": "azure-typespec-author delegates naming planning/apply to co-mounted azure-typespec-sdk-naming.",
+  "preventionRule": "Route naming-rule updates to azure-typespec-sdk-naming + 007xxx/008xxx naming evals, and source-authoring workflow updates to azure-typespec-author.",
+  "graduatedToTool": "tools/stack-controller.ts"
+}

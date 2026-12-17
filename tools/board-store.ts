@@ -2,6 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { atomicWriteJson, FACTORY_ROOT, readJson } from "./workflow-state.ts";
 
+export type TargetProductId = "assessment" | "author";
+
 export type IssueKind =
   | "epic"
   | "eval-harness"
@@ -46,6 +48,7 @@ export type JudgeVerdict = {
 export type FactoryIssue = {
   id: string;
   number: number;
+  target?: TargetProductId;
   title: string;
   kind: IssueKind;
   status: IssueStatus;
@@ -87,6 +90,7 @@ export type StackLayer = {
 
 export type DraftStack = {
   stackId: string;
+  target?: TargetProductId;
   epicId: string;
   title: string;
   baseRef: string;

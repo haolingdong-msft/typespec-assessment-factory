@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "trapId": "trap-author-preserve-node-modules-junction",
+  "title": "Forced authoring evals must verify node_modules and packages setup are preserved",
+  "stage": "vally-execution",
+  "provenance": ".github/skills/azure-typespec-author/SKILL.md:83-86 & evaluate/evals/001005.eval.yaml",
+  "symptom": "An agent deletes node_modules or fixture links during Step 6 validation cleanup.",
+  "rootCause": "Over-broad cleanup after tsp compile removes symlinked FIXTURE_NODE_MODULES.",
+  "preventionRule": "Stage check-node-dependencies.ts and include run-command graders checking node_modules and packages on forced source-authoring stimuli.",
+  "graduatedToTool": "tools/author-eval-validator.ts"
+}

@@ -1,15 +1,17 @@
 import { spawnSync } from "node:child_process";
-import type { DraftStack, StackLayer } from "./board-store.ts";
+import type { DraftStack, StackLayer, TargetProductId } from "./board-store.ts";
 
 export type LayerScopeClassification =
   | "eval-only"
   | "skill-production-only"
   | "docs-only"
   | "mixed-forbidden"
+  | "cross-target-forbidden"
   | "specification-pollution-forbidden"
   | "empty";
 
 export function classifyChangedPaths(changedPaths: string[]): {
+  target?: TargetProductId;
   classification: LayerScopeClassification;
   reasons: string[];
 } {
@@ -28,20 +30,65 @@ export function classifyChangedPaths(changedPaths: string[]): {
     };
   }
 
-  const skillPrefix = ".github/skills/azure-typespec-assessment/";
-  const touchesEval = normalized.filter(
-    (p) => p.startsWith(`${skillPrefix}evals/`),
+  const assessmentPrefix = ".github/skills/azure-typespec-assessment/";
+  const authorPrefix = ".github/skills/azure-typespec-author/";
+  const namingPrefix = ".github/skills/azure-typespec-sdk-naming/";
+
+  const touchesAssessment = normalized.filter((p) => p.startsWith(assessmentPrefix));
+  const touchesAuthorFamily = normalized.filter(
+    (p) => p.startsWith(authorPrefix) || p.startsWith(namingPrefix),
   );
-  const touchesDocsOnly = normalized.filter((p) => p.startsWith(`${skillPrefix}docs/`));
+
+  if (touchesAssessment.length > 0 && touchesAuthorFamily.length > 0) {
+    return {
+      classification: "cross-target-forbidden",
+      reasons: [
+        `Layer mixes azure-typespec-assessment files (${touchesAssessment.length}) with azure-typespec-author/sdk-naming files (${touchesAuthorFamily.length}). Keep each PR stack scoped to a single target skill!`,
+      ],
+    };
+  }
+
+  if (touchesAuthorFamily.length > 0) {
+    const touchesAuthorEval = touchesAuthorFamily.filter((p) =>
+      p.startsWith(`${authorPrefix}evaluate/`),
+    );
+    const touchesAuthorDocsOnly = touchesAuthorFamily.filter(
+      (p) => p.endsWith("/README.md") || p.includes("/docs/"),
+    );
+    const touchesAuthorProd = touchesAuthorFamily.filter(
+      (p) => !p.startsWith(`${authorPrefix}evaluate/`) && !touchesAuthorDocsOnly.includes(p),
+    );
+
+    if (touchesAuthorEval.length > 0 && touchesAuthorProd.length > 0) {
+      return {
+        target: "author",
+        classification: "mixed-forbidden",
+        reasons: [
+          `Layer mixes azure-typespec-author evaluate/ benchmark files (${touchesAuthorEval.length}) with production skill/refinement files (${touchesAuthorProd.length}). Split into separate atomic PR layers!`,
+        ],
+      };
+    }
+    if (touchesAuthorEval.length > 0) {
+      return { target: "author", classification: "eval-only", reasons: [] };
+    }
+    if (touchesAuthorDocsOnly.length === normalized.length) {
+      return { target: "author", classification: "docs-only", reasons: [] };
+    }
+    return { target: "author", classification: "skill-production-only", reasons: [] };
+  }
+
+  const touchesEval = normalized.filter((p) => p.startsWith(`${assessmentPrefix}evals/`));
+  const touchesDocsOnly = normalized.filter((p) => p.startsWith(`${assessmentPrefix}docs/`));
   const touchesSkillProd = normalized.filter(
     (p) =>
-      p.startsWith(skillPrefix) &&
-      !p.startsWith(`${skillPrefix}evals/`) &&
-      !p.startsWith(`${skillPrefix}docs/`),
+      p.startsWith(assessmentPrefix) &&
+      !p.startsWith(`${assessmentPrefix}evals/`) &&
+      !p.startsWith(`${assessmentPrefix}docs/`),
   );
 
   if (touchesEval.length > 0 && touchesSkillProd.length > 0) {
     return {
+      target: "assessment",
       classification: "mixed-forbidden",
       reasons: [
         `Layer mixes Vally benchmark files (${touchesEval.length}) with Assessment production skill/test files (${touchesSkillProd.length}). Split into separate atomic PR layers!`,
@@ -50,12 +97,12 @@ export function classifyChangedPaths(changedPaths: string[]): {
   }
 
   if (touchesEval.length > 0 && touchesSkillProd.length === 0) {
-    return { classification: "eval-only", reasons: [] };
+    return { target: "assessment", classification: "eval-only", reasons: [] };
   }
   if (touchesDocsOnly.length === normalized.length) {
-    return { classification: "docs-only", reasons: [] };
+    return { target: "assessment", classification: "docs-only", reasons: [] };
   }
-  return { classification: "skill-production-only", reasons: [] };
+  return { target: "assessment", classification: "skill-production-only", reasons: [] };
 }
 
 export function renderStackedDraftPrBody(options: {

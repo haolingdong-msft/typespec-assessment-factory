@@ -64,6 +64,16 @@ export function verifyRelativeFileHashes(
   return errors;
 }
 
+export type TargetProductConfig = {
+  displayName: string;
+  skillSubpath: string;
+  companionSkillSubpaths: string[];
+  productionSubpaths: string[];
+  benchmarkSubpath: string;
+  prTitlePrefix: string;
+  stackTipGate: string;
+};
+
 export type FactoryConfig = {
   schemaVersion: number;
   factoryName: string;
@@ -74,6 +84,7 @@ export type FactoryConfig = {
     localPath: string;
     baseBranch: string;
     skillSubpath: string;
+    targets?: Record<"assessment" | "author", TargetProductConfig>;
   };
   baselineArchive: {
     indexPath: string;

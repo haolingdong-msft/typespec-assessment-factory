@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "trapId": "trap-author-never-commit-local-mcp-env",
+  "title": "Never commit azsdk-mcp-local or azsdk-mcp-mock-local in evaluate/evals/*.eval.yaml",
+  "stage": "vally-execution",
+  "provenance": ".github/skills/azure-typespec-author/evaluate/README.md:62-75",
+  "symptom": "CI benchmark pipeline fails or runs wrong MCP mode when local setup-environment.ts overrides are accidentally committed.",
+  "rootCause": "setup-environment.ts rewrites root agent_environment to azsdk-mcp-local / azsdk-mcp-mock-local for local runs.",
+  "preventionRule": "Enforce root agent_environment === 'azsdk-mcp' across all committed evaluate/evals/*.eval.yaml files.",
+  "graduatedToTool": "tools/author-eval-validator.ts"
+}

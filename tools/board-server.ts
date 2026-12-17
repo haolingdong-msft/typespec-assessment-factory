@@ -270,50 +270,59 @@ export function renderFactoryBoardHtml(factoryRoot: string = FACTORY_ROOT): stri
 
   const vallyRows = [
     {
+      id: "assessment.eval.yaml (5 stimuli)",
+      pr: 48835,
+      scenario: "4 条技能触发/反触发路由 + capability-no-changes-assessment",
+      expected: "5/5 路由与空改动能力全过 (threshold: 1.0)",
+      sandbox: "ADO Pipeline #8404 Build 7196339 · 5/5 passed (score 1.0)",
+      neg: "反触发拦截 author / sdk-gen",
+      sec: "32.1s (gpt-6.1-terra)",
+    },
+    {
       id: "001-safe-new-version",
       pr: 43918,
       scenario: "新增 2026-05-01-preview 及可选带文档属性",
       expected: "应判定无 Breaking (passed)，覆盖度 complete",
-      sandbox: "REST 0 / SDK 0 / 未覆盖 Hunk 0",
+      sandbox: "ADO #8404 Build 7195978 & 7196339 · 4/4 graders (score 1.0)",
       neg: "6/6 错误变体全部成功拦截",
-      sec: "~41–52s (缓存 2.0s)",
+      sec: "154.0s (gpt-6.1-terra)",
     },
     {
       id: "002-existing-version-breaking",
       pr: 44288,
       scenario: "同一 API 版本内删除/修改既有属性与接口契约",
       expected: "应检出 REST + SDK Breaking，覆盖度 complete",
-      sandbox: "REST 3 候选 / SDK 2 候选 / 未覆盖 Hunk 0",
+      sandbox: "ADO #8404 Build 7195978 & 7196339 · 4/4 graders (score 1.0)",
       neg: "6/6 错误变体全部成功拦截",
-      sec: "~45s (缓存 2.1s)",
+      sec: "199.9s (gpt-6.1-terra)",
     },
     {
       id: "003-multidim-breaking-docs",
       pr: 44988,
       scenario: "属性破坏 + 新增无文档 model + 无理由 #suppress",
       expected: "应同时检出兼容性破坏与缺文档 (documentQuality: failed)",
-      sandbox: "REST 2 / SDK 1 / 缺文档声明 1 / 未覆盖 Hunk 0",
+      sandbox: "ADO #8404 Build 7195978 & 7196339 · 4/4 graders (score 1.0)",
       neg: "6/6 错误变体全部成功拦截",
-      sec: "~46s (缓存 2.2s)",
+      sec: "170.3s (gpt-6.1-terra)",
     },
     {
       id: "004-preview-tspconfig-complete",
       pr: 46679,
       scenario: "@Azure.Core.previewVersion + @useDependency + tspconfig JS 开关 + 移除属性",
       expected: "应检出 Breaking 且覆盖度必须为 complete（禁出 inference-blocked）",
-      sandbox: "REST 1 / SDK 1 / 未覆盖 Hunk 0 (complete!)",
-      neg: "6/6 错误变体全部成功拦截",
-      sec: "~42s (缓存 1.9s)",
+      sandbox: "Build 7195978 (无#49128): FAIL(partial) ➔ Build 7196339 (含#49128): 4/4 PASS!",
+      neg: "官方 CI 红转绿实证 + 6/6 变体拦截",
+      sec: "203.5s (gpt-6.1-terra)",
     },
   ]
     .map(
       (v) => `<tr>
-        <td><code>${v.id}</code><br/><small class="muted">提炼自 <a href="https://github.com/Azure/azure-rest-api-specs/pull/${v.pr}" target="_blank">#${v.pr}</a></small></td>
+        <td><code>${v.id}</code><br/><small class="muted">源自 <a href="https://github.com/Azure/azure-rest-api-specs/pull/${v.pr}" target="_blank">#${v.pr}</a></small></td>
         <td>${v.scenario}</td>
         <td>${v.expected}</td>
         <td><b>${v.sandbox}</b><br/><small class="muted">${v.sec}</small></td>
         <td><span class="pill-ok">✅ ${v.neg}</span></td>
-        <td><span class="verdict-pass">✅ PASS</span></td>
+        <td><span class="verdict-pass">✅ 100% PASS</span></td>
       </tr>`,
     )
     .join("\n");
@@ -411,7 +420,8 @@ export function renderFactoryBoardHtml(factoryRoot: string = FACTORY_ROOT): stri
     </div>
 
     <div class="section">
-      <h2>🧪 2. 新增 Vally Benchmark 用例逐题成绩单（高频准度回归集）</h2>
+      <h2>🧪 2. 新增 Vally Benchmark 用例逐题成绩单（Azure DevOps Pipeline #8404 实测证据）</h2>
+      <p class="muted" style="margin-bottom:10px;">官方远程流水线证据：<a href="https://dev.azure.com/azure-sdk/internal/_build/results?buildId=7196339" target="_blank"><b>ADO Pipeline #8404 · Build 7196339 (<code>result: succeeded</code> · 9/9 全绿 · score 1.00)</b></a> ｜ 红转绿对照：<a href="https://dev.azure.com/azure-sdk/internal/_build/results?buildId=7195978" target="_blank"><b>Build 7195978</b></a>（未叠加 Stack 1 <code>#49128</code> 时 <code>001–003</code> 全过、<code>004</code> 复现 <code>partial</code> 阻塞失败；叠加 <code>#49128</code> 后 <code>7196339</code> 9/9 全部通过）。</p>
       <table>
         <thead>
           <tr>

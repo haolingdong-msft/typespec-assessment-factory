@@ -174,6 +174,49 @@ export function validatePrBodyLinksSprintIssue(prBody: string): {
   return { valid: true, linkedIssues: [...new Set(matches)], errors: [] };
 }
 
+export function linkStackedPullRequestToIssue(options: {
+  prRepo: string;
+  prNumber: number;
+  issueRepo: string;
+  issueNumber: number;
+}): void {
+  const prRes = spawnSync(
+    "gh",
+    ["pr", "view", String(options.prNumber), "--repo", options.prRepo, "--json", "id"],
+    { encoding: "utf8", windowsHide: true },
+  );
+  if (prRes.status !== 0) {
+    throw new Error(`Failed to resolve PR node ID for ${options.prRepo}#${options.prNumber}: ${prRes.stderr}`);
+  }
+  const issueRes = spawnSync(
+    "gh",
+    ["issue", "view", String(options.issueNumber), "--repo", options.issueRepo, "--json", "id"],
+    { encoding: "utf8", windowsHide: true },
+  );
+  if (issueRes.status !== 0) {
+    throw new Error(`Failed to resolve Issue node ID for ${options.issueRepo}#${options.issueNumber}: ${issueRes.stderr}`);
+  }
+  const prId = JSON.parse(prRes.stdout).id as string;
+  const issueId = JSON.parse(issueRes.stdout).id as string;
+  const mut = spawnSync(
+    "gh",
+    [
+      "api",
+      "graphql",
+      "-f",
+      "query=mutation($issueId:ID!,$prId:ID!){addCloseIssueReferences(input:{issueId:$issueId,pullRequestIds:[$prId]}){clientMutationId}}",
+      "-f",
+      `issueId=${issueId}`,
+      "-f",
+      `prId=${prId}`,
+    ],
+    { encoding: "utf8", windowsHide: true },
+  );
+  if (mut.status !== 0) {
+    throw new Error(`addCloseIssueReferences failed for ${options.prRepo}#${options.prNumber}: ${mut.stderr}`);
+  }
+}
+
 /**
  * Deterministic binary search over stack layers [0 .. layers.length - 1]
  * to pinpoint the FIRST layer index where `checkLayer(layer)` returns false (regression).

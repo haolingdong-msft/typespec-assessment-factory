@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "trapId": "trap-stacked-pr-closing-issue-link",
+  "title": "Stacked child PRs (base != main) need addCloseIssueReferences in addition to 'Fixes Azure/azure-sdk-tools#<number>'",
+  "stage": "kb-mining",
+  "provenance": "PR #49126 vs #49127 closingIssuesReferences verification (2026-12-17)",
+  "symptom": "Writing 'Fixes Azure/azure-sdk-tools#<number>' in PR body links Layer 1 (base: main), but stacked child PRs (base != main) still show empty Linked pull requests on Project 865.",
+  "rootCause": "GitHub's Markdown closing-keyword parser only auto-populates closingIssuesReferences when a PR targets the repository default branch.",
+  "preventionRule": "Include 'Fixes Azure/azure-sdk-tools#<number>' in every PR body AND invoke GraphQL addCloseIssueReferences via linkStackedPullRequestToIssue in tools/stack-controller.ts.",
+  "graduatedToTool": "tools/stack-controller.ts"
+}

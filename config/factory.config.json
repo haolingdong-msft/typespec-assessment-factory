@@ -2,6 +2,27 @@
   "schemaVersion": 1,
   "factoryName": "typespec-assessment-factory",
   "factoryRepository": "haolingdong-msft/typespec-assessment-factory",
+  "issueTracking": {
+    "repository": "Azure/azure-sdk-tools",
+    "createEpics": false,
+    "requiredLabels": ["TypeSpec and Customization"],
+    "defaultAssignee": "haolingdong-msft",
+    "sprintBoard": {
+      "org": "Azure",
+      "projectNumber": 865,
+      "projectId": "PVT_kwDOAGhwUs4A-LiC",
+      "viewNumber": 48,
+      "viewUrl": "https://github.com/orgs/Azure/projects/865/views/48",
+      "sprintFieldId": "PVTIF_lADOAGhwUs4A-LiCzgyVeDI",
+      "statusFieldId": "PVTSSF_lADOAGhwUs4A-LiCzgxqWqc",
+      "statusOptions": {
+        "todo": "f75ad846",
+        "inProgress": "47fc9ee4",
+        "inReview": "fefcf9ae",
+        "done": "98236657"
+      }
+    }
+  },
   "targetRepository": {
     "owner": "Azure",
     "repo": "azure-rest-api-specs",

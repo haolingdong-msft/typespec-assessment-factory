@@ -3,7 +3,6 @@
   "kind": "skill-gap",
   "status": "in-draft-stack",
   "track": "fast-track",
-  "parentEpicId": "ISS-001",
   "dependsOn": [
     "ISS-003"
   ],
@@ -42,8 +41,9 @@
     }
   ],
   "createdAt": "2026-12-16T10:25:03.145Z",
-  "updatedAt": "2026-12-17T03:08:39.195Z",
-  "githubIssueUrl": "https://github.com/haolingdong-msft/typespec-assessment-factory/issues/4",
+  "updatedAt": "2026-12-17T07:49:20.709Z",
+  "githubIssueUrl": "https://github.com/Azure/azure-sdk-tools/issues/17988",
   "draftPrNumber": 49128,
-  "draftPrUrl": "https://github.com/Azure/azure-rest-api-specs/pull/49128"
+  "draftPrUrl": "https://github.com/Azure/azure-rest-api-specs/pull/49128",
+  "target": "assessment"
 }

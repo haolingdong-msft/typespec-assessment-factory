@@ -136,6 +136,11 @@ export function createIssue(
   input: Omit<FactoryIssue, "id" | "number" | "verdicts" | "createdAt" | "updatedAt">,
   factoryRoot: string = FACTORY_ROOT,
 ): FactoryIssue {
+  if (input.kind === "epic") {
+    throw new Error(
+      "Creating Epic issues is disabled (DEC-007): create atomic issues directly and schedule them to the current Sprint.",
+    );
+  }
   const { issuesDir, counterFile } = ensureBoardDirs(factoryRoot);
   const num = nextIssueNumber(counterFile);
   const id = `ISS-${String(num).padStart(3, "0")}`;

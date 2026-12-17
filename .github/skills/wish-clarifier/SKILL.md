@@ -15,4 +15,6 @@ description: Clarifies wish-style user requirements for TypeSpec Skill Factory (
    - **Track Selection**:
      - **Fast Track**: well-understood pattern (e.g. adding Vally benchmark cases using an established harness or fixing an isolated deterministic bug);
      - **3-Step Experiment Track**: open architectural, accuracy, or performance problem — write 2–3 distinct options in `approaches.md`, generate standalone `plan-a.md` / `plan-b.md` after user selection, run parallel sparse-worktree experiments with `gpt-5.6-sol-fast`, and update `docs/design.md` first once data selects the winner.
-4. **Decompose into single-target atomic single-PR issues** in `board/issues/` (`target: "assessment" | "author"` — never mix `assessment` and `author` in the same stack; `1 harness change`, `1 benchmark case`, or `1 root-cause skill fix` per layer).
+4. **Decompose directly into flat single-target atomic issues (NEVER create Epic issues)** via `tools/sprint-board.ts` (`node tools/cli.ts file-issue`):
+   - Issues are always created in `Azure/azure-sdk-tools` with label `"TypeSpec and Customization"` and scheduled into the active `@current` Sprint on Azure Project `#865` (View `#48`).
+   - Draft PRs are always opened in `Azure/azure-rest-api-specs` (`1 harness change`, `1 benchmark case`, or `1 root-cause skill fix` per layer).

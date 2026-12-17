@@ -3,7 +3,6 @@
   "kind": "eval-harness",
   "status": "in-draft-stack",
   "track": "fast-track",
-  "parentEpicId": "ISS-005",
   "dependsOn": [
     "ISS-004"
   ],
@@ -37,8 +36,9 @@
     }
   ],
   "createdAt": "2026-12-16T10:25:03.175Z",
-  "updatedAt": "2026-12-17T03:09:08.560Z",
-  "githubIssueUrl": "https://github.com/haolingdong-msft/typespec-assessment-factory/issues/6",
+  "updatedAt": "2026-12-17T07:49:56.686Z",
+  "githubIssueUrl": "https://github.com/Azure/azure-sdk-tools/issues/17989",
   "draftPrNumber": 49129,
-  "draftPrUrl": "https://github.com/Azure/azure-rest-api-specs/pull/49129"
+  "draftPrUrl": "https://github.com/Azure/azure-rest-api-specs/pull/49129",
+  "target": "assessment"
 }

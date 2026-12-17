@@ -1,10 +1,12 @@
 import path from "node:path";
 import { mineAuthorSkillIntoKb } from "./author-kb-miner.ts";
+import type { IssueKind, TargetProductId } from "./board-store.ts";
 import { listIssues, listStacks } from "./board-store.ts";
 import { renderFactoryBoardHtml, serveFactoryBoard } from "./board-server.ts";
 import { mineCanonicalBaselineIntoKb } from "./kb-miner.ts";
 import { runMetaEvolutionSweep } from "./meta-evolver.ts";
-import { FACTORY_ROOT, loadFactoryConfig } from "./workflow-state.ts";
+import { createAndScheduleSprintIssue } from "./sprint-board.ts";
+import { FACTORY_ROOT } from "./workflow-state.ts";
 
 async function main() {
   const [command = "status", ...rest] = process.argv.slice(2);
@@ -22,6 +24,24 @@ async function main() {
       srcIdx >= 0 ? rest[srcIdx + 1] : defaultWt;
     const res = mineAuthorSkillIntoKb({ specsCheckoutPath, factoryRoot: FACTORY_ROOT });
     console.log(JSON.stringify({ status: "ok", ...res }, null, 2));
+    return;
+  }
+
+  if (command === "file-issue") {
+    const argVal = (flag: string) => {
+      const idx = rest.indexOf(flag);
+      return idx >= 0 ? rest[idx + 1] : undefined;
+    };
+    const title = argVal("--title");
+    const body = argVal("--body") ?? "";
+    const target = (argVal("--target") ?? "assessment") as TargetProductId;
+    const kind = (argVal("--kind") ?? "skill-gap") as Exclude<IssueKind, "epic">;
+    const dryRun = rest.includes("--dry-run");
+    if (!title) {
+      throw new Error("file-issue requires --title <title> [--body <markdown>] [--target assessment|author] [--kind skill-gap|eval-case|...] [--dry-run]");
+    }
+    const created = createAndScheduleSprintIssue({ title, body, target, kind }, { factoryRoot: FACTORY_ROOT, dryRun });
+    console.log(JSON.stringify({ status: "ok", ...created }, null, 2));
     return;
   }
 
@@ -73,7 +93,7 @@ async function main() {
   }
 
   throw new Error(
-    `Unknown command '${command}'. Supported: status | mine-baseline | mine-author | evolve | render-board | serve-board`,
+    `Unknown command '${command}'. Supported: status | file-issue | mine-baseline | mine-author | evolve | render-board | serve-board`,
   );
 }
 

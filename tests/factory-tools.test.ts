@@ -5,6 +5,11 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import type { DraftStack } from "../tools/board-store.ts";
+import { createIssue } from "../tools/board-store.ts";
+import {
+  resolveCurrentSprintIteration,
+  validateSprintIssueRequest,
+} from "../tools/sprint-board.ts";
 import {
   proveAuthorFixtureBaselineFailsForcedChecks,
   validateAuthorEvalSpec,
@@ -321,4 +326,72 @@ stimuli:
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test("sprint-board blocks Epics, enforces Azure/azure-sdk-tools + View 48 label, and resolves @current Sprint", () => {
+  const tmpFactory = fs.mkdtempSync(path.join(os.tmpdir(), "factory-no-epic-"));
+  try {
+    assert.throws(
+      () =>
+        createIssue(
+          {
+            title: "Forbidden Epic",
+            kind: "epic",
+            status: "filed",
+            dependsOn: [],
+            sourcePrs: [],
+            linkedKbIds: [],
+            acceptanceCriteria: [],
+            allowedPaths: [],
+            offLimitsPaths: [],
+          },
+          tmpFactory,
+        ),
+      /Epic issues is disabled/,
+    );
+  } finally {
+    fs.rmSync(tmpFactory, { recursive: true, force: true });
+  }
+
+  const iterations = [
+    { id: "b757ca89", title: "Sprint 27", startDate: "2026-11-30", duration: 21 },
+    { id: "a273dcf8", title: "Sprint 28", startDate: "2026-12-21", duration: 21 },
+  ];
+  assert.equal(
+    resolveCurrentSprintIteration(iterations, new Date("2026-12-17T08:00:00Z")).title,
+    "Sprint 27",
+  );
+  assert.equal(
+    resolveCurrentSprintIteration(iterations, new Date("2026-12-21T00:00:00Z")).title,
+    "Sprint 28",
+  );
+
+  assert.equal(
+    validateSprintIssueRequest({
+      kind: "eval-case",
+      issueRepo: "Azure/azure-sdk-tools",
+      prRepo: "Azure/azure-rest-api-specs",
+      labels: ["TypeSpec and Customization"],
+    }).valid,
+    true,
+  );
+  assert.equal(
+    validateSprintIssueRequest({
+      kind: "eval-case",
+      issueRepo: "haolingdong-msft/typespec-assessment-factory",
+      prRepo: "Azure/azure-rest-api-specs",
+      labels: ["TypeSpec and Customization"],
+    }).valid,
+    false,
+  );
+  assert.equal(
+    validateSprintIssueRequest({
+      kind: "eval-case",
+      issueRepo: "Azure/azure-sdk-tools",
+      prRepo: "Azure/azure-rest-api-specs",
+      labels: [],
+    }).valid,
+    false,
+  );
+});
+
 

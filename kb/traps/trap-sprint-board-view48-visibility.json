@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "trapId": "trap-sprint-board-view48-visibility",
+  "title": "Project 865 View 48 requires Azure/azure-sdk-tools issue + 'TypeSpec and Customization' label + active Sprint",
+  "stage": "kb-mining",
+  "provenance": "Azure Project 865 View 48 GraphQL filter & Azure/azure-sdk-tools#17984 (2026-12-17)",
+  "symptom": "An issue added to Project 865 with Sprint set to @current still fails to appear on View 48 (TypeSpec Authoring Sprint), or is filed in the wrong repo.",
+  "rootCause": "View 48 filters by `label:\"TypeSpec and Customization\" sprint:@previous,@current,@next`, and cross-skill engineering/benchmark issues are tracked in Azure/azure-sdk-tools while PRs target Azure/azure-rest-api-specs.",
+  "preventionRule": "Never create Epic issues; create atomic issues directly in Azure/azure-sdk-tools via tools/sprint-board.ts with label 'TypeSpec and Customization' and set Sprint dynamically to @current on Project 865, while opening Draft PRs in Azure/azure-rest-api-specs.",
+  "graduatedToTool": "tools/sprint-board.ts"
+}

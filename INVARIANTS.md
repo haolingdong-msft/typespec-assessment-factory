@@ -14,7 +14,7 @@ Every worker session, gate, and factory self-improvement must preserve these inv
    - Never mix benchmark case files (`evals/**` for Assessment; `evaluate/**` for Author) with production skill/script/refinement files in the same PR layer (`mixed-forbidden`).
    - For `azure-typespec-author`, never commit local environment overrides (`azsdk-mcp-local` or `azsdk-mcp-mock-local`) in `evaluate/evals/*.eval.yaml`; committed files must always specify `agent_environment: azsdk-mcp`.
    - `1 eval harness change`, `1 benchmark case`, or `1 root-cause skill fix` = `1 atomic Issue` = `1 Draft PR layer`.
-   - All PRs targeting `Azure/azure-rest-api-specs` remain **Draft** (`--draft`) and omit any `copilot-assessment` block.
+   - All PRs targeting `Azure/azure-rest-api-specs` remain **Draft** (`--draft`), omit any `copilot-assessment` block, and **must include `Fixes Azure/azure-sdk-tools#<number>`** so GitHub natively links each PR to its Sprint board issue.
 6. **Every check must be able to fail (Negative-Variant / Negative-Baseline Proof)**:
    - Assessment cases: every `oracle.json` must pass against valid output AND deterministically fail against >= 3 broken variants.
    - Authoring cases: every `forced` authoring eval with deterministic file/compile/AST graders must prove the unedited starting `fixture/` fails those checks before authoring edits run (`proveAuthorFixtureBaselineFailsForcedChecks`).

@@ -27,6 +27,7 @@ import {
   bisectStackRegression,
   classifyChangedPaths,
   ejectLayerFromGitStack,
+  validatePrBodyLinksSprintIssue,
 } from "../tools/stack-controller.ts";
 
 test("buildNonConeSparsePatterns excludes /specification/ by default and validates extra subpaths", () => {
@@ -392,6 +393,20 @@ test("sprint-board blocks Epics, enforces Azure/azure-sdk-tools + View 48 label,
     }).valid,
     false,
   );
+
+  assert.equal(
+    validatePrBodyLinksSprintIssue("Relates to Azure/azure-sdk-tools#17986").valid,
+    false,
+  );
+  assert.equal(
+    validatePrBodyLinksSprintIssue("Fix issue #17986").valid,
+    false,
+  );
+  assert.deepEqual(
+    validatePrBodyLinksSprintIssue("Fixes Azure/azure-sdk-tools#17986"),
+    { valid: true, linkedIssues: [17986], errors: [] },
+  );
 });
+
 
 

@@ -108,9 +108,15 @@ export function classifyChangedPaths(changedPaths: string[]): {
 export function renderStackedDraftPrBody(options: {
   stack: DraftStack;
   currentLayer: StackLayer;
+  sdkToolsIssueNumber: number;
   summaryBullets: string[];
   validationCommands: { command: string; result: string }[];
 }): string {
+  if (!Number.isInteger(options.sdkToolsIssueNumber) || options.sdkToolsIssueNumber <= 0) {
+    throw new Error(
+      "Every PR must specify a valid positive sdkToolsIssueNumber so 'Fixes Azure/azure-sdk-tools#<number>' links the PR to its Sprint board issue.",
+    );
+  }
   const navRows = options.stack.layers
     .filter((l) => l.status !== "ejected")
     .map((l) => {
@@ -133,6 +139,8 @@ export function renderStackedDraftPrBody(options: {
     `## Summary`,
     bullets,
     ``,
+    `Fixes Azure/azure-sdk-tools#${options.sdkToolsIssueNumber}`,
+    ``,
     `## Draft PR Stack (\`${options.stack.stackId}\`)`,
     `Base: \`${options.stack.baseRef}\` (\`${options.stack.baseCommit.slice(0, 12)}\`)`,
     navRows,
@@ -142,6 +150,28 @@ export function renderStackedDraftPrBody(options: {
     ``,
     `<!-- Managed by typespec-assessment-factory; copilot-assessment intentionally omitted per workspace setting -->`,
   ].join("\n");
+}
+
+export function validatePrBodyLinksSprintIssue(prBody: string): {
+  valid: boolean;
+  linkedIssues: number[];
+  errors: string[];
+} {
+  const matches = [
+    ...prBody.matchAll(
+      /\b(?:Fix|Fixes|Fixed|Close|Closes|Closed|Resolve|Resolves|Resolved):?\s+(?:Azure\/azure-sdk-tools#|https:\/\/github\.com\/Azure\/azure-sdk-tools\/issues\/)(\d+)\b/gi,
+    ),
+  ].map((m) => Number(m[1]));
+  if (matches.length === 0) {
+    return {
+      valid: false,
+      linkedIssues: [],
+      errors: [
+        "PR body is missing 'Fixes Azure/azure-sdk-tools#<number>' (non-closing mentions like 'Relates to' or 'Fix issue #N' do not link PRs on GitHub).",
+      ],
+    };
+  }
+  return { valid: true, linkedIssues: [...new Set(matches)], errors: [] };
 }
 
 /**
